@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的看图台</title>
+<title>Chart Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -127,61 +127,61 @@ code{font:12px ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 
 </head>
 <body>
 <header class="top">
-  <button class="sym" id="symBtn" aria-label="切换标的"><span id="symName">—</span><span class="caret">▾</span></button>
+  <button class="sym" id="symBtn" aria-label="Change symbol"><span id="symName">—</span><span class="caret">▾</span></button>
   <div class="quote"><b id="qPrice"></b><span id="qChg"></span></div>
   <div class="grow"></div>
-  <span class="sync" id="sync"><span id="syncTxt">连接中</span></span>
-  <button class="btn" id="drawBtn">画线</button>
-  <button class="btn primary" id="dataBtn">数据</button>
+  <span class="sync" id="sync"><span id="syncTxt">Connecting</span></span>
+  <button class="btn" id="drawBtn">Drawings</button>
+  <button class="btn primary" id="dataBtn">Data</button>
 </header>
-<nav class="tools" id="tools" aria-label="周期和指标">
+<nav class="tools" id="tools" aria-label="Timeframes and indicators">
   <div class="ivs" id="ivs">
-    <button data-iv="15m">15分</button><button data-iv="1h">1时</button><button data-iv="4h">4时</button><button data-iv="1d" class="on">日</button><button data-iv="1w">周</button>
+    <button data-iv="15m">15m</button><button data-iv="1h">1H</button><button data-iv="4h">4H</button><button data-iv="1d" class="on">D</button><button data-iv="1w">W</button>
   </div>
   <span class="sep"></span>
   <button class="tg" data-ma="20">MA20</button>
   <button class="tg" data-ma="50">MA50</button>
   <button class="tg" data-ma="200">MA200</button>
-  <button id="indBtn">指标</button>
+  <button id="indBtn">Indicators</button>
   <span class="sep"></span>
-  <button class="tg" id="logBtn" title="对数坐标">对数</button>
-  <button id="fitBtn" title="回到最新的 K 线">回到最新</button>
+  <button class="tg" id="logBtn" title="Logarithmic price scale">Log</button>
+  <button id="fitBtn" title="Scroll to the latest bar">Latest</button>
 </nav>
 <main class="stage">
-  <aside class="rail" id="rail" aria-label="画线工具">
-    <button data-g="cursor" class="on" title="光标" aria-label="光标"><svg viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.5L10 19z"/></svg></button>
-    <button data-g="lines" class="more" title="线条和通道" aria-label="线条和通道"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/></svg></button>
-    <button data-g="fib" class="more" title="斐波那契和江恩" aria-label="斐波那契和江恩"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 9.5h16M4 14h16M4 19h16M5 19L19 5" /></svg></button>
-    <button data-g="pat" class="more" title="形态" aria-label="形态"><svg viewBox="0 0 24 24"><path d="M3 17l4-9 4 6 4-10 5 9"/></svg></button>
-    <button data-g="meas" class="more" title="测量和仓位" aria-label="测量和仓位"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4M4 12h3M17 12h3"/></svg></button>
-    <button data-g="note" class="more" title="标注和形状" aria-label="标注和形状"><svg viewBox="0 0 24 24"><path d="M6 5h12M12 5v14M9 19h6"/></svg></button>
-    <button data-g="vp" class="more" title="成交量分布" aria-label="成交量分布"><svg viewBox="0 0 24 24"><path d="M4 4v16M4 6h9M4 10h14M4 14h7M4 18h11"/></svg></button>
+  <aside class="rail" id="rail" aria-label="Drawing tools">
+    <button data-g="cursor" class="on" title="Cursor" aria-label="Cursor"><svg viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.5L10 19z"/></svg></button>
+    <button data-g="lines" class="more" title="Lines &amp; channels" aria-label="Lines and channels"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/></svg></button>
+    <button data-g="fib" class="more" title="Fibonacci &amp; Gann" aria-label="Fibonacci and Gann"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 9.5h16M4 14h16M4 19h16M5 19L19 5" /></svg></button>
+    <button data-g="pat" class="more" title="Patterns" aria-label="Patterns"><svg viewBox="0 0 24 24"><path d="M3 17l4-9 4 6 4-10 5 9"/></svg></button>
+    <button data-g="meas" class="more" title="Measure &amp; positions" aria-label="Measure and positions"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4M4 12h3M17 12h3"/></svg></button>
+    <button data-g="note" class="more" title="Annotations &amp; shapes" aria-label="Annotations and shapes"><svg viewBox="0 0 24 24"><path d="M6 5h12M12 5v14M9 19h6"/></svg></button>
+    <button data-g="vp" class="more" title="Volume profile" aria-label="Volume profile"><svg viewBox="0 0 24 24"><path d="M4 4v16M4 6h9M4 10h14M4 14h7M4 18h11"/></svg></button>
     <span class="sep"></span>
-    <button class="tg" id="magBtn" title="磁吸：画线时吸附到开高低收" aria-label="磁吸"><svg viewBox="0 0 24 24"><path d="M6 4v7a6 6 0 0 0 12 0V4M6 8h4M14 8h4"/></svg></button>
-    <button class="tg" id="lockBtn" title="锁定全部画线" aria-label="锁定全部画线"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-    <button class="tg" id="eyeBtn" title="隐藏全部画线" aria-label="隐藏全部画线"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 20L20 4"/></svg></button>
-    <button id="undoBtn" title="撤销（Ctrl+Z）" aria-label="撤销"><svg viewBox="0 0 24 24"><path d="M8 6L4 10l4 4"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button id="clearBtn" title="删除这个标的的全部画线" aria-label="删除全部画线"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
+    <button class="tg" id="magBtn" title="Magnet: snap points to open/high/low/close" aria-label="Magnet"><svg viewBox="0 0 24 24"><path d="M6 4v7a6 6 0 0 0 12 0V4M6 8h4M14 8h4"/></svg></button>
+    <button class="tg" id="lockBtn" title="Lock all drawings" aria-label="Lock all drawings"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+    <button class="tg" id="eyeBtn" title="Hide all drawings" aria-label="Hide all drawings"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 20L20 4"/></svg></button>
+    <button id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 6L4 10l4 4"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button id="clearBtn" title="Remove all drawings on this symbol" aria-label="Remove all drawings"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
   </aside>
   <div class="chartWrap" id="wrap">
     <div id="chart"></div>
     <div id="cap" hidden><canvas id="capC"></canvas></div>
     <div class="hint" id="hint" hidden></div>
     <div class="empty" id="empty" hidden><div>
-      <h1 id="emptyH">先连接数据</h1>
-      <p id="emptyP">用 Colab 脚本把行情下载到 Google Drive，然后在这里连接数据文件夹，或者上传 CSV。</p>
-      <button class="btn primary" id="emptyBtn">打开数据设置</button>
+      <h1 id="emptyH">Connect your data</h1>
+      <p id="emptyP">Download prices to Google Drive with the Colab script, then connect the data folder here or upload a CSV.</p>
+      <button class="btn primary" id="emptyBtn">Open data settings</button>
     </div></div>
   </div>
   <div class="fly" id="fly" hidden></div>
   <div class="selbar" id="selBar" hidden></div>
 </main>
 <div class="sheet" id="sheet" hidden><div class="sheetIn" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="sheetHead"><h2 id="sheetTitle"></h2><button class="x" id="sheetX" aria-label="关闭">✕</button></div>
+  <div class="sheetHead"><h2 id="sheetTitle"></h2><button class="x" id="sheetX" aria-label="Close">✕</button></div>
   <div id="sheetBody"></div>
 </div></div>
 <input type="file" id="dirIn" webkitdirectory directory multiple hidden>
-<div id="reconBar" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;background:var(--panel,#1b1f27);color:inherit;border:1px solid var(--line,#333);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:13px"><span>上次的数据文件夹：<b id="reconName"></b></span><button class="btn primary" id="reconGo">一键重新连接</button><button class="btn" id="reconX" aria-label="关闭">×</button></div>
+<div id="reconBar" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;background:var(--panel,#1b1f27);color:inherit;border:1px solid var(--line,#333);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:13px"><span>Last data folder: <b id="reconName"></b></span><button class="btn primary" id="reconGo">Reconnect</button><button class="btn" id="reconX" aria-label="Close">×</button></div>
 <input type="file" id="drIn" accept=".json,application/json,text/plain" hidden>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/klinecharts@9.8.12/dist/umd/klinecharts.min.js" integrity="sha256-qMO6OmgeiloJ7/ad13J+/ax+UMyw6OAlIwxfut+MAUc=" crossorigin="anonymous"></script>
@@ -220,12 +220,12 @@ const IVN={'15m':'15m','15min':'15m','1h':'1h','60m':'1h','1hour':'1h','1d':'1d'
 function parseTable(text){
   text=String(text||'').replace(/^﻿/,'');
   const lines=text.split(/\r?\n/).filter(l=>l.trim());
-  if(lines.length<2)throw new Error('内容太少，至少要有表头和一行数据');
+  if(lines.length<2)throw new Error('Too little content: need a header row and at least one data row');
   const norm=s=>s.toLowerCase().replace(/[<>"*\s.]/g,'');
   const DATE=['date','datetime','time','timestamp','日期','时间','交易日期'];
   let hi=-1,delim=',';
   for(let i=0;i<Math.min(lines.length,15);i++){const l=lines[i];const d=l.includes('\t')?'\t':(l.split(';').length>l.split(',').length?';':',');const cells=splitRow(l,d).map(norm);if(cells.some(c=>DATE.includes(c))){hi=i;delim=d;break}}
-  if(hi<0)throw new Error('找不到表头（需要有 Date/Time 和 Close 两列）');
+  if(hi<0)throw new Error('Header row not found (needs Date/Time and Close columns)');
   const hdr=splitRow(lines[hi],delim).map(norm);
   const find=(...ns)=>{for(const n of ns){const i=hdr.indexOf(n);if(i>=0)return i}return -1};
   let iD=find('datetime','date','日期','交易日期','timestamp','time','时间'),iT=-1;
@@ -233,7 +233,7 @@ function parseTable(text){
   const iO=find('open','开盘','开盘价'),iH=find('high','最高','最高价'),iL=find('low','最低','最低价'),
     iC=find('close','close/last','closelast','price','last','收盘','收盘价'),iV=find('volume','vol','成交量'),
     iS=find('symbol','ticker','代码'),iI=find('interval','周期','per');
-  if(iC<0)throw new Error('找不到收盘价列（Close / Close/Last / Price）');
+  if(iC<0)throw new Error('Close column not found (Close / Close/Last / Price)');
   const raw=[],dayStr=[];
   for(const l of lines.slice(hi+1)){const r=splitRow(l,delim);const c=num(r[iC]);if(!r[iD]||!isFinite(c))continue;
     let ts=r[iD];if(iT>=0&&r[iT]&&!/^0+$/.test(r[iT])){const t=r[iT].replace(/\D/g,'').padStart(6,'0');ts=ts.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3')+' '+t.slice(0,2)+':'+t.slice(2,4)+':'+t.slice(4,6)}
@@ -254,7 +254,7 @@ function parseTable(text){
     const m=new Map();for(const x of g.rows)m.set(x.ut,{ut:x.ut,open:x.open,high:x.high,low:x.low,close:x.close,value:x.value});
     const bars=[...m.values()].sort((a,b)=>a.ut-b.ut);
     if(bars.length)out.set(g.sym+'|'+(iv||'?'),{sym:g.sym,iv:iv||null,bars})}
-  if(!out.size)throw new Error('没有读到有效的价格行，检查一下日期格式');
+  if(!out.size)throw new Error('No valid price rows found; check the date format');
   return out}
 function mergeBars(a,b){if(!a.length)return b;const m=new Map();for(const x of a)m.set(x.ut,x);for(const x of b)m.set(x.ut,x);return [...m.values()].sort((p,q)=>p.ut-q.ut)}
 const CAP={'1d':10000,'1h':100000,'15m':400000};
@@ -279,7 +279,7 @@ function aggWeek(b){const out=[];let cur=null;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const IVL={'15m':'15 分钟','1h':'1 小时','4h':'4 小时','1d':'日线','1w':'周线'};
+const IVL={'15m':'15m','1h':'1H','4h':'4H','1d':'Daily','1w':'Weekly'};
 const DUR={'15m':900,'1h':3600,'4h':14400,'1d':86400*7/5,'1w':604800};
 const keyOf=s=>s.replace(/[^A-Za-z0-9_.~:@+-]/g,'_');
 const pxKey=(s,iv)=>'px-'+keyOf(s)+'-'+iv;
@@ -291,15 +291,15 @@ const tzOff=ut=>-new Date(ut*1000).getTimezoneOffset()*60;
 function fmtUT(ut,iv){const d=new Date((ut+(intraday(iv)?tzOff(ut):0))*1000);const s=d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());return intraday(iv)?s+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()):s}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000)}
 const errMsg=e=>(e&&(e.message||e.code))||String(e);
-function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('连接超时')),ms))])}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('Connection timed out')),ms))])}
 
 /* ---------- storage ---------- */
 function localStore(){return{mode:'local',
   async get(k){try{const s=localStorage.getItem('kt:'+k);return s?JSON.parse(s):null}catch(e){return null}},
-  async set(k,v){try{localStorage.setItem('kt:'+k,JSON.stringify(v))}catch(e){throw new Error('本机存储已满或不可用')}},
+  async set(k,v){try{localStorage.setItem('kt:'+k,JSON.stringify(v))}catch(e){throw new Error('Browser storage is full or unavailable')}},
   async del(k){try{localStorage.removeItem('kt:'+k)}catch(e){}}}}
 function idbStore(){const open=withTimeout(new Promise((res,rej)=>{const r=indexedDB.open('kt',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}),5000);
-  const tx=(mode,fn)=>open.then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',mode);const req=fn(t.objectStore('kv'));t.oncomplete=()=>res(req.result);t.onerror=()=>rej(t.error||new Error('本机存储出错'));t.onabort=()=>rej(t.error||new Error('本机存储空间不足'))}));
+  const tx=(mode,fn)=>open.then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',mode);const req=fn(t.objectStore('kv'));t.oncomplete=()=>res(req.result);t.onerror=()=>rej(t.error||new Error('Browser storage error'));t.onabort=()=>rej(t.error||new Error('Not enough browser storage'))}));
   return{mode:'local',get:k=>tx('readonly',st=>st.get(k)).then(v=>v==null?null:clone(v)),set:(k,v)=>tx('readwrite',st=>st.put(clone(v),k)),del:k=>tx('readwrite',st=>st.delete(k))}}
 function cloudStore(db,id){const col=db.collection('data/users/'+id);const q={};
   const run=(k,fn)=>(q[k]=(q[k]||Promise.resolve()).catch(()=>{}).then(fn));
@@ -317,7 +317,7 @@ async function copyAll(src,dst,sm,prog){const dm=Object.assign({symbols:[],last:
     if(!dm.symbols.includes(s))dm.symbols.push(s)}
   dm.last=sm.last||dm.last;await dst.set('meta',dm);return dm}
 let store=null,cloud=null,local=null,meta={symbols:[],last:null,info:{}};
-function saveMeta(){return store.set('meta',meta).catch(e=>toast('保存失败：'+errMsg(e)))}
+function saveMeta(){return store.set('meta',meta).catch(e=>toast('Save failed: '+errMsg(e)))}
 /* ---------- state ---------- */
 let sym=null,raw={'1d':[],'1h':[],'15m':[]},view='1d',bars=[],drawings=[],hist=[],sel=null,tool='cursor',magnet=true,logY=false,prefLock=false,prefHide=false;
 let folder={map:new Map(),names:new Map(),count:0,root:''};
@@ -338,9 +338,9 @@ let C={},PAL={};
 const MAC={20:'--d1',50:'--d2',200:'--d5'};
 const cc=c=>Math.min(6,Math.max(1,Math.round(+c)||1));const st=c=>'var(--d'+cc(c)+')';
 let chart=null;
-if(K){try{chart=K.init(chartEl,{locale:'zh-CN',timezone:'UTC',
+if(K){try{chart=K.init(chartEl,{locale:'en-US',timezone:'UTC',
   customApi:{formatDate:(dtf,ts,f,type)=>K.utils.formatDate(dtf,ts,type===2?f:(intraday(view)?'YYYY-MM-DD HH:mm':'YYYY-MM-DD'))}})}catch(e){console.error(e);chart=null}}
-if(!chart){$('#empty').hidden=false;$('#emptyH').textContent='图表库没有加载成功';$('#emptyP').textContent='请检查网络后重新打开这个页面。'}
+if(!chart){$('#empty').hidden=false;$('#emptyH').textContent='The chart library did not load';$('#emptyP').textContent='Check your connection, then reopen this page.'}
 
 function applyTheme(){C={bg:col('--bg'),ink:col('--ink'),mute:col('--mute'),grid:col('--grid'),line:col('--line'),up:col('--up'),dn:col('--dn'),panel:col('--panel')};
   for(let i=1;i<=6;i++)PAL[i]=col('--d'+i);
@@ -378,10 +378,10 @@ function setData(fit){buildBars();
     rebuild()}
   const n=bars.length;
   const e=$('#empty');e.hidden=!!n||!chart;
-  if(!n){if(!sym){$('#emptyH').textContent='先连接数据';$('#emptyP').textContent='用 Colab 脚本把行情下载到 Google Drive，然后在这里连接数据文件夹，或者上传 CSV。';$('#emptyBtn').textContent='打开数据设置';$('#emptyBtn').dataset.act='data'}
-    else{const alt=['1d','1h','15m','4h','1w'].filter(hasView);$('#emptyH').textContent=sym+' 没有'+IVL[view]+'数据';
-      $('#emptyP').textContent=alt.length?'这个标的有：'+alt.map(x=>IVL[x]).join('、')+'。也可以上传或连接含有这个周期的数据。':'连接数据文件夹，或者上传这个标的的 CSV。';
-      $('#emptyBtn').textContent=alt.length?'切换到'+IVL[alt[0]]:'打开数据设置';$('#emptyBtn').dataset.act=alt.length?'iv:'+alt[0]:'data'}}
+  if(!n){if(!sym){$('#emptyH').textContent='Connect your data';$('#emptyP').textContent='Download prices to Google Drive with the Colab script, then connect the data folder here or upload a CSV.';$('#emptyBtn').textContent='Open data settings';$('#emptyBtn').dataset.act='data'}
+    else{const alt=['1d','1h','15m','4h','1w'].filter(hasView);$('#emptyH').textContent='No '+IVL[view]+' data for '+sym;
+      $('#emptyP').textContent=alt.length?'Available: '+alt.map(x=>IVL[x]).join(', ')+'. You can also upload or connect data with this timeframe.':'Connect the data folder or upload a CSV for this symbol.';
+      $('#emptyBtn').textContent=alt.length?'Switch to '+IVL[alt[0]]:'Open data settings';$('#emptyBtn').dataset.act=alt.length?'iv:'+alt[0]:'data'}}
   if(n){const l=bars[n-1],p=n>1?bars[n-2].close:l.open,ch=l.close-p;
     $('#qPrice').textContent=fmt(l.close);const q=$('#qChg');q.textContent=(ch>=0?'+':'')+fmt(ch)+' ('+(ch>=0?'+':'')+(ch/p*100).toFixed(2)+'%)';q.className=ch>=0?'up':'dn'}
   else{$('#qPrice').textContent='';$('#qChg').textContent=''}
@@ -401,7 +401,7 @@ if(K){
   K.registerIndicator({name:'KT_EMA',shortName:'EMA',series:'price',calcParams:[21],precision:2,shouldOhlc:false,
     figures:figs(['e0'],['EMA21']),regenerateFigures:ps=>figs(ps.map((_,i)=>'e'+i),ps.map(n=>'EMA'+n)),
     calc:(dl,ind)=>{const c=dl.map(d=>d.close);return pack(dl.length,ind.calcParams.map(n=>emaArr(c,n)),ind.calcParams.map((_,i)=>'e'+i))}});
-  K.registerIndicator({name:'KT_BB',shortName:'布林带',series:'price',calcParams:[20,2],precision:2,shouldOhlc:false,figures:figs(['u','m','l'],['上轨','中轨','下轨']),
+  K.registerIndicator({name:'KT_BB',shortName:'BB',series:'price',calcParams:[20,2],precision:2,shouldOhlc:false,figures:figs(['u','m','l'],['Upper','Basis','Lower']),
     calc:(dl,ind)=>{const [N,Kk]=ind.calcParams,c=dl.map(d=>d.close),n=c.length,u=[],m=[],l=[];let s=0,q=0;
       for(let i=0;i<n;i++){s+=c[i];q+=c[i]*c[i];if(i>=N){s-=c[i-N];q-=c[i-N]*c[i-N]}if(i>=N-1){const mean=s/N,sd=Math.sqrt(Math.max(0,q/N-mean*mean));u[i]=mean+Kk*sd;m[i]=mean;l[i]=mean-Kk*sd}}
       return pack(n,[u,m,l],['u','m','l'])}});
@@ -414,7 +414,7 @@ if(K){
       const N=ind.calcParams[0],ag=wilder(g,N),al=wilder(L,N);const r=ag.map((x,i)=>x==null?null:al[i]===0?100:100-100/(1+x/al[i]));
       return pack(n,[r,new Array(n).fill(70),new Array(n).fill(30)],['r','hi','lo'])}});
   K.registerIndicator({name:'KT_MACD',shortName:'MACD',calcParams:[12,26,9],precision:4,shouldOhlc:false,
-    figures:[{key:'h',title:'柱: ',type:'bar',baseValue:0,styles:(data)=>{const v=data.current&&data.current.indicatorData&&data.current.indicatorData.h;return{style:'fill',color:rgba(v>=0?C.up:C.dn,.5)}}},{key:'m',title:'MACD: ',type:'line'},{key:'s',title:'信号: ',type:'line'}],
+    figures:[{key:'h',title:'Hist: ',type:'bar',baseValue:0,styles:(data)=>{const v=data.current&&data.current.indicatorData&&data.current.indicatorData.h;return{style:'fill',color:rgba(v>=0?C.up:C.dn,.5)}}},{key:'m',title:'MACD: ',type:'line'},{key:'s',title:'Signal: ',type:'line'}],
     calc:(dl,ind)=>{const [f,sl,sg]=ind.calcParams,n=dl.length,c=dl.map(d=>d.close),ef=emaArr(c,f),es=emaArr(c,sl),m=ef.map((x,i)=>x==null||es[i]==null?null:x-es[i]);
       const s0=m.findIndex(x=>x!=null),sig=new Array(n).fill(null);if(s0>=0){const e=emaArr(m.slice(s0),sg);for(let i=0;i<e.length;i++)sig[s0+i]=e[i]}
       const h=m.map((x,i)=>x==null||sig[i]==null?null:x-sig[i]);return pack(n,[h,m,sig],['h','m','s'])}});
@@ -431,7 +431,7 @@ function setIndicators(){if(!chart||!C.up)return;
   if(em.length)chart.createIndicator({name:'KT_EMA',calcParams:em,precision:prec,styles:lineSt(emc)},true,{id:PANE});
   if(ind.bb.on)chart.createIndicator({name:'KT_BB',calcParams:[ind.bb.n,ind.bb.k],precision:prec,styles:lineSt([PAL[2],PAL[2],PAL[2]])},true,{id:PANE});
   if(ind.vwap.on&&intraday(view))chart.createIndicator({name:'KT_VWAP',precision:prec,styles:lineSt([PAL[5]])},true,{id:PANE});
-  if(!volPane)volPane=chart.createIndicator({name:'VOL',calcParams:[],shortName:'成交量'},false,{id:'vol',height:72,minHeight:40});
+  if(!volPane)volPane=chart.createIndicator({name:'VOL',calcParams:[],shortName:'Volume'},false,{id:'vol',height:72,minHeight:40});
   if(oscPane){chart.removeIndicator(oscPane);oscPane=null}
   const o=ind.osc,po={id:'osc',height:110,minHeight:50};
   if(o==='rsi')oscPane=chart.createIndicator({name:'KT_RSI',calcParams:[ind.rsi],styles:lineSt([PAL[5],C.mute,C.mute])},false,po);
@@ -439,17 +439,17 @@ function setIndicators(){if(!chart||!C.up)return;
   else if(o==='atr')oscPane=chart.createIndicator({name:'KT_ATR',calcParams:[ind.atr],styles:lineSt([PAL[1]])},false,po)}
 function indSheet(){const num=(id,v,min,max)=>'<input id="'+id+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" value="'+v+'" style="width:84px">';
   const chk=(id,on,label)=>'<label class="row" style="min-height:44px"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+' style="width:22px;height:22px"> '+label+'</label>';
-  openSheet('指标',
-  '<h3>叠加在 K 线上</h3>'+
+  openSheet('Indicators',
+  '<h3>On the price chart</h3>'+
   '<div class="row">'+chk('iE1',ind.ema1.on,'EMA')+num('iE1n',ind.ema1.n,2,400)+'</div>'+
   '<div class="row">'+chk('iE2',ind.ema2.on,'EMA')+num('iE2n',ind.ema2.n,2,400)+'</div>'+
-  '<div class="row">'+chk('iBB',ind.bb.on,'布林带 周期')+num('iBBn',ind.bb.n,2,200)+' 倍数 '+num('iBBk',ind.bb.k,0.5,5)+'</div>'+
-  '<div class="row">'+chk('iVW',ind.vwap.on,'VWAP（只在 15 分钟 / 1 小时 / 4 小时显示，每天重新计算）')+'</div>'+
-  '<h3>K 线下方（选一个）</h3><div class="row">'+
-  [['none','不显示'],['rsi','RSI'],['macd','MACD'],['atr','ATR']].map(([k,l])=>'<label class="row" style="min-height:44px;margin-right:10px"><input type="radio" name="osc" value="'+k+'"'+(ind.osc===k?' checked':'')+' style="width:20px;height:20px"> '+l+'</label>').join('')+'</div>'+
-  '<div class="row">RSI 周期 '+num('iR',ind.rsi,2,100)+' ATR 周期 '+num('iA',ind.atr,2,100)+'</div>'+
+  '<div class="row">'+chk('iBB',ind.bb.on,'Bollinger Bands, length')+num('iBBn',ind.bb.n,2,200)+' StdDev '+num('iBBk',ind.bb.k,0.5,5)+'</div>'+
+  '<div class="row">'+chk('iVW',ind.vwap.on,'VWAP (Volume Weighted Average Price; 15m / 1H / 4H only, resets daily)')+'</div>'+
+  '<h3>Below the chart (pick one)</h3><div class="row">'+
+  [['none','None'],['rsi','RSI'],['macd','MACD'],['atr','ATR']].map(([k,l])=>'<label class="row" style="min-height:44px;margin-right:10px"><input type="radio" name="osc" value="'+k+'"'+(ind.osc===k?' checked':'')+' style="width:20px;height:20px"> '+l+'</label>').join('')+'</div>'+
+  '<div class="row">RSI length '+num('iR',ind.rsi,2,100)+' ATR length '+num('iA',ind.atr,2,100)+'</div>'+
   '<div class="row">MACD '+num('iM1',ind.macd[0],2,100)+num('iM2',ind.macd[1],3,200)+num('iM3',ind.macd[2],2,100)+'</div>'+
-  '<p>公式都是通用的公开算法：EMA、布林带（简单均线 ± 标准差）、VWAP（典型价 × 成交量累计）、RSI 和 ATR（Wilder 平滑）、MACD（快慢 EMA 差和信号线，柱子 = MACD − 信号线）。</p>','ind')}
+  '<p>Standard public formulas: EMA (Exponential Moving Average); Bollinger Bands (simple moving average ± standard deviations); VWAP (cumulative typical price × volume); RSI (Relative Strength Index) and ATR (Average True Range) with Wilder smoothing; MACD (Moving Average Convergence Divergence: fast EMA − slow EMA, signal line, histogram = MACD − signal).</p>','ind')}
 $('#sheetBody').addEventListener('change',e=>{if(sheetKind!=='ind')return;const g=id=>$('#'+id),n=(id,d,min)=>{const v=Number(g(id).value);return isFinite(v)&&v>=min?v:d};
   ind={ema1:{on:g('iE1').checked,n:Math.round(n('iE1n',21,2))},ema2:{on:g('iE2').checked,n:Math.round(n('iE2n',55,2))},bb:{on:g('iBB').checked,n:Math.round(n('iBBn',20,2)),k:n('iBBk',2,.1)},vwap:{on:g('iVW').checked},
     osc:(document.querySelector('input[name=osc]:checked')||{}).value||'none',rsi:Math.round(n('iR',14,2)),macd:[Math.round(n('iM1',12,2)),Math.round(n('iM2',26,3)),Math.round(n('iM3',9,2))],atr:Math.round(n('iA',14,2))};
@@ -458,7 +458,7 @@ $('#sheetBody').addEventListener('change',e=>{if(sheetKind!=='ind')return;const 
 /* ---------- drawing tools ----------
    A drawing is {id,k,pts:[{t: unix seconds UTC, p: price}],c,w,dash,lock,text,...}; the same anchors work on every timeframe. */
 const byId=id=>drawings.find(d=>d.id===id)||(pending&&pending.id===id?pending:null);
-const TOOLS={},GROUPS=[['lines','线条和通道'],['fib','斐波那契和江恩'],['pat','形态'],['meas','测量和仓位'],['note','标注和形状'],['vp','成交量分布']];
+const TOOLS={},GROUPS=[['lines','Lines & channels'],['fib','Fibonacci & Gann'],['pat','Patterns'],['meas','Measure & positions'],['note','Annotations & shapes'],['vp','Volume profile']];
 const colorOf=r=>PAL[cc(r&&r.c)]||'#888';
 const LS=(r,o)=>Object.assign({color:colorOf(r),size:(r&&r.w)||1,style:r&&r.dash?'dashed':'solid',dashedValue:[5,4]},o||{});
 const L=(pts,r,o,ig)=>({type:'line',attrs:{coordinates:pts},styles:LS(r,o),ignoreEvent:!!ig});
@@ -477,7 +477,7 @@ function head(a,b,r,size,color){const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy
   return PG([{x:b.x,y:b.y},{x:b.x-ux*s+uy*s*.5,y:b.y-uy*s-ux*s*.5},{x:b.x-ux*s-uy*s*.5,y:b.y-uy*s+ux*s*.5}],color||colorOf(r))}
 function span(o){const a=o.points[0],b=o.points[o.points.length-1];if(!a||!b||!isFinite(a.timestamp)||!isFinite(b.timestamp))return '';
   const s=Math.abs(b.timestamp-a.timestamp)/1000,d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.round(s%3600/60);
-  return d>=1?d+' 天'+(h&&intraday(view)?' '+h+' 小时':''):h?h+' 小时'+(m?' '+m+' 分':''):m+' 分'}
+  return d>=1?d+'d'+(h&&intraday(view)?' '+h+'h':''):h?h+'h'+(m?' '+m+'m':''):m+'m'}
 const barsBetween=(p,x0,x1)=>Math.round((x1-x0)/(p.barSpace.bar||1));
 function ix(p,x){const v=p.xAxis.convertFromPixel(x);return Math.round(v)}
 function pxY(p,v){return p.yAxis.convertToPixel(v)}
@@ -493,51 +493,51 @@ function defTool(k,label,group,n,fig,o){o=o||{};TOOLS[k]={k,label,group,n,one:o.
     performEventPressedMove:o.press||null,performEventMoveForDrawing:o.press||null})}
 
 /* lines and channels */
-defTool('trend','趋势线','lines',2,(c,p,r)=>c.length<2?[]:[L([c[0],c[1]],r),...note(r,mid(c[0],c[1]).x,mid(c[0],c[1]).y-6,'center')]);
-defTool('ray','射线','lines',2,(c,p,r)=>c.length<2?[]:[L([c[0],far(c[0],c[1])],r),...note(r,c[1].x+6,c[1].y-6)]);
-defTool('ext','延长线','lines',2,(c,p,r)=>c.length<2?[]:[L([far(c[1],c[0]),far(c[0],c[1])],r),...note(r,c[1].x+6,c[1].y-6)]);
-defTool('info','信息线','lines',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1),d=b-a;
-  const t=sgn(d)+fmt(d)+' ('+sgn(d)+pct(a,b).toFixed(2)+'%) · '+barsBetween(p,c[0].x,c[1].x)+' 根 · '+span(o);
+defTool('trend','Trend Line','lines',2,(c,p,r)=>c.length<2?[]:[L([c[0],c[1]],r),...note(r,mid(c[0],c[1]).x,mid(c[0],c[1]).y-6,'center')]);
+defTool('ray','Ray','lines',2,(c,p,r)=>c.length<2?[]:[L([c[0],far(c[0],c[1])],r),...note(r,c[1].x+6,c[1].y-6)]);
+defTool('ext','Extended Line','lines',2,(c,p,r)=>c.length<2?[]:[L([far(c[1],c[0]),far(c[0],c[1])],r),...note(r,c[1].x+6,c[1].y-6)]);
+defTool('info','Info Line','lines',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1),d=b-a;
+  const t=sgn(d)+fmt(d)+' ('+sgn(d)+pct(a,b).toFixed(2)+'%) · '+barsBetween(p,c[0].x,c[1].x)+' bars · '+span(o);
   return [L([c[0],c[1]],r),TAG(c[1].x+8,c[1].y,(r.text?r.text+'  ':'')+t,colorOf(r),'left','middle')]});
-defTool('hline','水平线','lines',1,(c,p,r,o)=>{const y=c[0].y,w=p.bounding.width;return [L([{x:0,y},{x:w,y}],r),TX(w-8,y-4,(r.text?r.text+'  ':'')+fmt(vOf(o,0)),colorOf(r),'right')]},{xa:false});
-defTool('hray','水平射线','lines',1,(c,p,r,o)=>{const y=c[0].y;return [L([c[0],{x:p.bounding.width,y}],r),TX(c[0].x+6,y-4,(r.text?r.text+'  ':'')+fmt(vOf(o,0)),colorOf(r))]},{xa:false});
-defTool('vline','垂直线','lines',1,(c,p,r)=>[L([{x:c[0].x,y:0},{x:c[0].x,y:p.bounding.height}],r),...note(r,c[0].x+6,16)],{ya:false});
-defTool('cross','十字线','lines',1,(c,p,r)=>[L([{x:0,y:c[0].y},{x:p.bounding.width,y:c[0].y}],r),L([{x:c[0].x,y:0},{x:c[0].x,y:p.bounding.height}],r)]);
-defTool('channel','平行通道','lines',3,(c,p,r)=>{if(c.length<2)return [];const a=c[0],b=c[1];const out=[L([a,b],r)];if(c.length<3)return out;
+defTool('hline','Horizontal Line','lines',1,(c,p,r,o)=>{const y=c[0].y,w=p.bounding.width;return [L([{x:0,y},{x:w,y}],r),TX(w-8,y-4,(r.text?r.text+'  ':'')+fmt(vOf(o,0)),colorOf(r),'right')]},{xa:false});
+defTool('hray','Horizontal Ray','lines',1,(c,p,r,o)=>{const y=c[0].y;return [L([c[0],{x:p.bounding.width,y}],r),TX(c[0].x+6,y-4,(r.text?r.text+'  ':'')+fmt(vOf(o,0)),colorOf(r))]},{xa:false});
+defTool('vline','Vertical Line','lines',1,(c,p,r)=>[L([{x:c[0].x,y:0},{x:c[0].x,y:p.bounding.height}],r),...note(r,c[0].x+6,16)],{ya:false});
+defTool('cross','Cross Line','lines',1,(c,p,r)=>[L([{x:0,y:c[0].y},{x:p.bounding.width,y:c[0].y}],r),L([{x:c[0].x,y:0},{x:c[0].x,y:p.bounding.height}],r)]);
+defTool('channel','Parallel Channel','lines',3,(c,p,r)=>{if(c.length<2)return [];const a=c[0],b=c[1];const out=[L([a,b],r)];if(c.length<3)return out;
   const k=b.x===a.x?0:(b.y-a.y)/(b.x-a.x),d=c[2].y-(a.y+k*(c[2].x-a.x));const a2={x:a.x,y:a.y+d},b2={x:b.x,y:b.y+d};
   return [PG([a,b,b2,a2],rgba(colorOf(r),.08)),L([a,b],r),L([a2,b2],r),DL([mid(a,a2),mid(b,b2)],r,true),...note(r,b.x+6,b.y)]});
-defTool('regress','回归趋势通道','lines',2,(c,p,r)=>{if(c.length<2)return [];const dl=chart.getDataList();let i0=ix(p,Math.min(c[0].x,c[1].x)),i1=ix(p,Math.max(c[0].x,c[1].x));
+defTool('regress','Regression Trend','lines',2,(c,p,r)=>{if(c.length<2)return [];const dl=chart.getDataList();let i0=ix(p,Math.min(c[0].x,c[1].x)),i1=ix(p,Math.max(c[0].x,c[1].x));
   i0=Math.max(0,i0);i1=Math.min(dl.length-1,i1);if(i1-i0<2)return [DL([c[0],c[1]],r)];
   let n=0,sx=0,sy=0,sxx=0,sxy=0;for(let i=i0;i<=i1;i++){const y=dl[i].close;n++;sx+=i;sy+=y;sxx+=i*i;sxy+=i*y}
   const m=(n*sxy-sx*sy)/(n*sxx-sx*sx||1),b0=(sy-m*sx)/n;let ss=0;for(let i=i0;i<=i1;i++){const e=dl[i].close-(m*i+b0);ss+=e*e}const sd=Math.sqrt(ss/n),D=2;
   const P=(i,off)=>({x:pxX(p,i),y:pxY(p,m*i+b0+off)});const u=[P(i0,D*sd),P(i1,D*sd)],l=[P(i0,-D*sd),P(i1,-D*sd)];
   return [PG([u[0],u[1],l[1],l[0]],rgba(colorOf(r),.08)),L([P(i0,0),P(i1,0)],r),L(u,r,{size:1}),L(l,r,{size:1}),TX(u[1].x+6,u[1].y,'+2σ',colorOf(r),'left','middle'),TX(l[1].x+6,l[1].y,'−2σ',colorOf(r),'left','middle'),...note(r,P(i1,0).x+6,P(i1,0).y)]});
-defTool('pitch','安德鲁音叉','lines',3,(c,p,r)=>{if(c.length<2)return [];if(c.length<3)return [L([c[0],c[1]],r)];
+defTool('pitch','Pitchfork','lines',3,(c,p,r)=>{if(c.length<2)return [];if(c.length<3)return [L([c[0],c[1]],r)];
   const m0=mid(c[1],c[2]),dx=m0.x-c[0].x,dy=m0.y-c[0].y,ext=q=>far(q,{x:q.x+dx,y:q.y+dy});
   return [L([c[1],c[2]],r,{size:1}),L([c[0],far(c[0],m0)],r),L([c[1],ext(c[1])],r),L([c[2],ext(c[2])],r),PG([c[1],ext(c[1]),ext(c[2]),c[2]],rgba(colorOf(r),.06))]});
 
 /* Fibonacci and Gann */
 const FIB=[0,.236,.382,.5,.618,.786,1,1.618];
-defTool('fibRet','斐波那契回撤','fib',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1);const x0=Math.min(c[0].x,c[1].x),x1=Math.max(c[0].x,c[1].x,x0+80);
+defTool('fibRet','Fib Retracement','fib',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1);const x0=Math.min(c[0].x,c[1].x),x1=Math.max(c[0].x,c[1].x,x0+80);
   return [DL([c[0],c[1]],r,true),...levels(p,r,o,x0,x1,FIB,L0=>b+(a-b)*L0),...note(r,x0+4,Math.min(c[0].y,c[1].y)-18)]});
-defTool('fibExt','斐波那契扩展','fib',3,(c,p,r,o)=>{if(c.length<2)return [];if(c.length<3)return [DL([c[0],c[1]],r,true)];const a=vOf(o,0),b=vOf(o,1),cv=vOf(o,2);
+defTool('fibExt','Trend-Based Fib Extension','fib',3,(c,p,r,o)=>{if(c.length<2)return [];if(c.length<3)return [DL([c[0],c[1]],r,true)];const a=vOf(o,0),b=vOf(o,1),cv=vOf(o,2);
   const x0=c[2].x,x1=Math.max(c[2].x+Math.abs(c[1].x-c[0].x),c[2].x+80);
   return [DL([c[0],c[1]],r,true),DL([c[1],c[2]],r,true),...levels(p,r,o,x0,x1,[0,.382,.618,1,1.272,1.618,2,2.618],L0=>cv+(b-a)*L0)]});
-defTool('fibTime','斐波那契时间周期','fib',2,(c,p,r)=>{if(c.length<2)return [];const u=c[1].x-c[0].x,h=p.bounding.height,out=[];
+defTool('fibTime','Fib Time Zone','fib',2,(c,p,r)=>{if(c.length<2)return [];const u=c[1].x-c[0].x,h=p.bounding.height,out=[];
   for(const n of [0,1,2,3,5,8,13,21,34,55,89,144]){const x=c[0].x+n*u;out.push(L([{x,y:0},{x,y:h}],r,{size:n<2?(r.w||1)+.4:(r.w||1)}));out.push(TX(x+3,14,String(n),colorOf(r),'left','top'))}return out},{ya:false});
-defTool('fibFan','斐波那契扇形','fib',2,(c,p,r)=>{if(c.length<2)return [];const a=c[0],dx=c[1].x-a.x,dy=c[1].y-a.y,out=[DL([a,c[1]],r,true)];
+defTool('fibFan','Fib Speed Resistance Fan','fib',2,(c,p,r)=>{if(c.length<2)return [];const a=c[0],dx=c[1].x-a.x,dy=c[1].y-a.y,out=[DL([a,c[1]],r,true)];
   for(const L0 of [1,.75,.618,.5,.382,.25,0]){const q={x:a.x+dx,y:a.y+dy*L0};out.push(L([a,far(a,q)],r,{size:1}));out.push(TX(q.x+4,q.y-3,String(L0),colorOf(r)))}
   for(const L0 of [.75,.618,.5,.382,.25]){const q={x:a.x+dx*L0,y:a.y+dy};out.push(L([a,far(a,q)],r,{size:1,style:'dashed',dashedValue:[2,3]},true))}return out});
-defTool('fibCircle','斐波那契圆','fib',2,(c,p,r)=>{if(c.length<2)return [];const R=Math.hypot(c[1].x-c[0].x,c[1].y-c[0].y),out=[DL([c[0],c[1]],r,true)];
+defTool('fibCircle','Fib Circles','fib',2,(c,p,r)=>{if(c.length<2)return [];const R=Math.hypot(c[1].x-c[0].x,c[1].y-c[0].y),out=[DL([c[0],c[1]],r,true)];
   for(const L0 of [.382,.5,.618,1,1.618,2.618]){out.push({type:'arc',attrs:{x:c[0].x,y:c[0].y,r:R*L0,startAngle:0,endAngle:Math.PI*2},styles:LS(r,{size:L0===1?(r.w||1)+.4:(r.w||1)})});out.push(TX(c[0].x+R*L0+3,c[0].y-3,String(L0),colorOf(r)))}return out});
-defTool('fibCh','斐波那契通道','fib',3,(c,p,r)=>{if(c.length<2)return [];const a=c[0],b=c[1];if(c.length<3)return [L([a,b],r)];
+defTool('fibCh','Fib Channel','fib',3,(c,p,r)=>{if(c.length<2)return [];const a=c[0],b=c[1];if(c.length<3)return [L([a,b],r)];
   const k=b.x===a.x?0:(b.y-a.y)/(b.x-a.x),d=c[2].y-(a.y+k*(c[2].x-a.x)),out=[];
   for(const L0 of [0,.382,.618,1,1.618,2.618]){const a2={x:a.x,y:a.y+d*L0},b2={x:b.x,y:b.y+d*L0};out.push(L([a2,far(a2,b2)],r,{size:L0===0||L0===1?(r.w||1)+.4:(r.w||1)}));out.push(TX(a2.x-4,a2.y,String(L0),colorOf(r),'right','middle'))}return out});
-defTool('gannBox','江恩箱','fib',2,(c,p,r,o)=>{if(c.length<2)return [];const x0=c[0].x,y0=c[0].y,x1=c[1].x,y1=c[1].y,a=vOf(o,0),b=vOf(o,1),out=[RC(x0,y0,x1-x0,y1-y0,rgba(colorOf(r),.07),false)];
+defTool('gannBox','Gann Box','fib',2,(c,p,r,o)=>{if(c.length<2)return [];const x0=c[0].x,y0=c[0].y,x1=c[1].x,y1=c[1].y,a=vOf(o,0),b=vOf(o,1),out=[RC(x0,y0,x1-x0,y1-y0,rgba(colorOf(r),.07),false)];
   for(const L0 of [0,.25,.382,.5,.618,.75,1]){const y=y0+(y1-y0)*L0,x=x0+(x1-x0)*L0,th={size:L0===0||L0===1?(r.w||1)+.4:1};
     out.push(L([{x:x0,y},{x:x1,y}],r,th,true),L([{x,y:y0},{x,y:y1}],r,th,true),TX(Math.max(x0,x1)+4,y,L0+' ('+fmt(a+(b-a)*L0)+')',colorOf(r),'left','middle'),...(Math.abs(x1-x0)>220?[TX(x,Math.max(y0,y1)+4,String(L0),colorOf(r),'center','top')]:[]))}
   out.push(L([{x:x0,y:y0},{x:x1,y:y1}],r,{size:1,style:'dashed',dashedValue:[3,3]},true),L([{x:x0,y:y1},{x:x1,y:y0}],r,{size:1,style:'dashed',dashedValue:[3,3]},true));return out});
-defTool('gannFan','江恩角度线','fib',2,(c,p,r)=>{if(c.length<2)return [];const a=c[0],dx=c[1].x-a.x,dy=c[1].y-a.y,out=[];
+defTool('gannFan','Gann Fan','fib',2,(c,p,r)=>{if(c.length<2)return [];const a=c[0],dx=c[1].x-a.x,dy=c[1].y-a.y,out=[];
   for(const [lb,k] of [['1×8',1/8],['1×4',1/4],['1×3',1/3],['1×2',1/2],['1×1',1],['2×1',2],['3×1',3],['4×1',4],['8×1',8]]){const q=k<=1?{x:a.x+dx,y:a.y+dy*k}:{x:a.x+dx/k,y:a.y+dy};
     out.push(L([a,far(a,q)],r,{size:k===1?(r.w||1)+.4:(r.w||1)}));const ql=Math.hypot(q.x-a.x,q.y-a.y)||1,R=Math.max(90,Math.hypot(dx,dy)*1.08);out.push(TX(a.x+(q.x-a.x)/ql*R+4,a.y+(q.y-a.y)/ql*R,lb,colorOf(r),'left','middle'))}return out});
 
@@ -546,41 +546,41 @@ function poly(c,r,labels,fill){const out=[];if(fill)for(const t of fill)if(t.eve
   for(let i=1;i<c.length;i++)out.push(L([c[i-1],c[i]],r));
   c.forEach((q,i)=>{if(!labels[i])return;const up=i===0?(c[1]?q.y<c[1].y:true):q.y<=c[i-1].y;out.push(TX(q.x,up?q.y-8:q.y+8,labels[i],colorOf(r),'center',up?'bottom':'top',{size:12,weight:600}))});return out}
 const ratio=(o,i,j,k,l)=>{const a=Math.abs(vOf(o,j)-vOf(o,i)),b=Math.abs(vOf(o,l)-vOf(o,k));return a?(b/a).toFixed(3):''};
-defTool('xabcd','XABCD 形态','pat',5,(c,p,r,o)=>{const out=poly(c,r,['X','A','B','C','D'],[[0,1,2],[2,3,4]]);
+defTool('xabcd','XABCD Pattern','pat',5,(c,p,r,o)=>{const out=poly(c,r,['X','A','B','C','D'],[[0,1,2],[2,3,4]]);
   const R=(i,j,k,l,u,v)=>{if(!c[l])return;const m=mid(c[u],c[v]);out.push(DL([c[u],c[v]],r,true),TAG(m.x,m.y,ratio(o,i,j,k,l),colorOf(r),'center','middle'))};
   R(0,1,1,2,0,2);R(1,2,2,3,1,3);R(2,3,3,4,2,4);if(c[4])R(0,1,1,4,0,4);return out});
-defTool('abcd','ABCD 形态','pat',4,(c,p,r,o)=>{const out=poly(c,r,['A','B','C','D']);
+defTool('abcd','ABCD Pattern','pat',4,(c,p,r,o)=>{const out=poly(c,r,['A','B','C','D']);
   const R=(i,j,k,l,u,v)=>{if(!c[l])return;const m=mid(c[u],c[v]);out.push(DL([c[u],c[v]],r,true),TAG(m.x,m.y,ratio(o,i,j,k,l),colorOf(r),'center','middle'))};R(0,1,1,2,0,2);R(1,2,2,3,1,3);return out});
-defTool('hs','头肩形态','pat',7,(c,p,r)=>{const out=poly(c,r,['','左肩','','头','','右肩',''],[[0,1,2],[2,3,4],[4,5,6]]);
-  if(c[4])out.push(L([far(c[4],c[2]),far(c[2],c[4])],r,{style:'dashed',dashedValue:[5,4]},true),TX(c[4].x+6,c[4].y+4,'颈线',colorOf(r),'left','top'));return out});
-defTool('triPat','三角形态','pat',4,(c,p,r)=>{const out=poly(c,r,['A','B','C','D'],[[0,1,2],[1,2,3]]);if(c[2])out.push(DL([c[0],c[2]],r,true));if(c[3])out.push(DL([c[1],c[3]],r,true));return out});
-defTool('wave5','艾略特推动浪','pat',6,(c,p,r)=>poly(c,r,['(0)','(1)','(2)','(3)','(4)','(5)']));
-defTool('waveABC','艾略特修正浪','pat',4,(c,p,r)=>poly(c,r,['(0)','(A)','(B)','(C)']));
+defTool('hs','Head and Shoulders','pat',7,(c,p,r)=>{const out=poly(c,r,['','Left Shoulder','','Head','','Right Shoulder',''],[[0,1,2],[2,3,4],[4,5,6]]);
+  if(c[4])out.push(L([far(c[4],c[2]),far(c[2],c[4])],r,{style:'dashed',dashedValue:[5,4]},true),TX(c[4].x+6,c[4].y+4,'Neckline',colorOf(r),'left','top'));return out});
+defTool('triPat','Triangle Pattern','pat',4,(c,p,r)=>{const out=poly(c,r,['A','B','C','D'],[[0,1,2],[1,2,3]]);if(c[2])out.push(DL([c[0],c[2]],r,true));if(c[3])out.push(DL([c[1],c[3]],r,true));return out});
+defTool('wave5','Elliott Impulse Wave','pat',6,(c,p,r)=>poly(c,r,['(0)','(1)','(2)','(3)','(4)','(5)']));
+defTool('waveABC','Elliott Correction Wave','pat',4,(c,p,r)=>poly(c,r,['(0)','(A)','(B)','(C)']));
 
 /* measuring and positions */
-defTool('pRange','价格区间','meas',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1),d=b-a,x=(c[0].x+c[1].x)/2,col0=d>=0?C.up:C.dn;
+defTool('pRange','Price Range','meas',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1),d=b-a,x=(c[0].x+c[1].x)/2,col0=d>=0?C.up:C.dn;
   return [RC(c[0].x,c[0].y,c[1].x-c[0].x,c[1].y-c[0].y,rgba(col0,.14),false),L([{x,y:c[0].y},{x,y:c[1].y}],r,{color:col0}),head({x,y:c[0].y},{x,y:c[1].y},r,8,col0),
     TAG(x,c[1].y+(d>=0?-6:6),sgn(d)+fmt(d)+' ('+sgn(d)+pct(a,b).toFixed(2)+'%)',col0,'center',d>=0?'bottom':'top')]},{xa:false});
-defTool('dRange','日期区间','meas',2,(c,p,r,o)=>{if(c.length<2)return [];const y=(c[0].y+c[1].y)/2;
+defTool('dRange','Date Range','meas',2,(c,p,r,o)=>{if(c.length<2)return [];const y=(c[0].y+c[1].y)/2;
   return [RC(c[0].x,c[0].y,c[1].x-c[0].x,c[1].y-c[0].y,rgba(colorOf(r),.12),false),L([{x:c[0].x,y},{x:c[1].x,y}],r),head({x:c[0].x,y},{x:c[1].x,y},r,8),
-    TAG((c[0].x+c[1].x)/2,Math.max(c[0].y,c[1].y)+6,barsBetween(p,c[0].x,c[1].x)+' 根 K 线 · '+span(o),colorOf(r),'center','top')]},{ya:false});
-defTool('dpRange','日期价格区间','meas',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1),d=b-a,col0=d>=0?C.up:C.dn,x=(c[0].x+c[1].x)/2,y=(c[0].y+c[1].y)/2;
+    TAG((c[0].x+c[1].x)/2,Math.max(c[0].y,c[1].y)+6,barsBetween(p,c[0].x,c[1].x)+' bars · '+span(o),colorOf(r),'center','top')]},{ya:false});
+defTool('dpRange','Date and Price Range','meas',2,(c,p,r,o)=>{if(c.length<2)return [];const a=vOf(o,0),b=vOf(o,1),d=b-a,col0=d>=0?C.up:C.dn,x=(c[0].x+c[1].x)/2,y=(c[0].y+c[1].y)/2;
   return [RC(c[0].x,c[0].y,c[1].x-c[0].x,c[1].y-c[0].y,rgba(col0,.14),false),L([{x,y:c[0].y},{x,y:c[1].y}],r,{color:col0,size:1},true),L([{x:c[0].x,y},{x:c[1].x,y}],r,{color:col0,size:1},true),
-    TAG(x,Math.max(c[0].y,c[1].y)+6,sgn(d)+fmt(d)+' ('+sgn(d)+pct(a,b).toFixed(2)+'%) · '+barsBetween(p,c[0].x,c[1].x)+' 根 · '+span(o),col0,'center','top')]});
+    TAG(x,Math.max(c[0].y,c[1].y)+6,sgn(d)+fmt(d)+' ('+sgn(d)+pct(a,b).toFixed(2)+'%) · '+barsBetween(p,c[0].x,c[1].x)+' bars · '+span(o),col0,'center','top')]});
 /* position: points = [entry, stop (its time = right edge), target (same time)] */
 function posFig(isLong){return (c,p,r,o)=>{if(c.length<3)return [];const e=vOf(o,0),s=vOf(o,1),t=vOf(o,2),x0=c[0].x,x1=c[1].x,ye=c[0].y,ys=c[1].y,yt=c[2].y;
   const gain=isLong?t-e:e-t,loss=isLong?e-s:s-e,rr=loss>0?gain/loss:0,ex=Math.max(x0,x1),xm=(x0+x1)/2;
   return [RC(x0,ye,x1-x0,yt-ye,rgba(C.up,.18),false),RC(x0,ye,x1-x0,ys-ye,rgba(C.dn,.18),false),L([{x:x0,y:ye},{x:x1,y:ye}],r,{color:C.mute,size:1},true),
-    TAG(xm,yt+(yt<ye?-4:4),'目标 '+fmt(t)+'  '+sgn(t-e)+fmt(t-e)+' ('+sgn(t-e)+pct(e,t).toFixed(2)+'%)',C.up,'center',yt<ye?'bottom':'top'),
-    TAG(xm,ys+(ys<ye?-4:4),'止损 '+fmt(s)+'  '+sgn(s-e)+fmt(s-e)+' ('+sgn(s-e)+pct(e,s).toFixed(2)+'%)',C.dn,'center',ys<ye?'bottom':'top'),
-    TAG(ex+6,ye,(isLong?'多头':'空头')+' 入场 '+fmt(e)+' · 盈亏比 '+rr.toFixed(2)+(r.text?' · '+r.text:''),C.mute,'left','middle')]}}
+    TAG(xm,yt+(yt<ye?-4:4),'Target '+fmt(t)+'  '+sgn(t-e)+fmt(t-e)+' ('+sgn(t-e)+pct(e,t).toFixed(2)+'%)',C.up,'center',yt<ye?'bottom':'top'),
+    TAG(xm,ys+(ys<ye?-4:4),'Stop '+fmt(s)+'  '+sgn(s-e)+fmt(s-e)+' ('+sgn(s-e)+pct(e,s).toFixed(2)+'%)',C.dn,'center',ys<ye?'bottom':'top'),
+    TAG(ex+6,ye,(isLong?'Long':'Short')+' entry '+fmt(e)+' · Risk/Reward '+rr.toFixed(2)+(r.text?' · '+r.text:''),C.mute,'left','middle')]}}
 const posPress=pr=>{const i=pr.performPointIndex,pt=pr.performPoint,ps=pr.points;if(!ps||ps.length<3)return;
   if(i===1||i===2){for(const j of [1,2]){ps[j].timestamp=pt.timestamp;ps[j].dataIndex=pt.dataIndex}}};
-defTool('long','多头仓位','meas',3,posFig(true),{one:'pos',press:posPress,xa:false,hint:'点一下放入场价，之后拖动绿色（目标）和红色（止损）的点'});
-defTool('short','空头仓位','meas',3,posFig(false),{one:'pos',press:posPress,xa:false,hint:'点一下放入场价，之后拖动绿色（目标）和红色（止损）的点'});
+defTool('long','Long Position','meas',3,posFig(true),{one:'pos',press:posPress,xa:false,hint:'Click to set the entry, then drag the green (target) and red (stop) points'});
+defTool('short','Short Position','meas',3,posFig(false),{one:'pos',press:posPress,xa:false,hint:'Click to set the entry, then drag the green (target) and red (stop) points'});
 
 /* fixed range volume profile: each bar's volume is spread evenly across its high–low range (the page only has bar data, not ticks) */
-defTool('frvp','固定范围成交量分布','vp',2,(c,p,r)=>{if(c.length<2)return [L([{x:c[0].x,y:0},{x:c[0].x,y:p.bounding.height}],r,{size:1,style:'dashed',dashedValue:[4,4]},true)];
+defTool('frvp','Fixed Range Volume Profile','vp',2,(c,p,r)=>{if(c.length<2)return [L([{x:c[0].x,y:0},{x:c[0].x,y:p.bounding.height}],r,{size:1,style:'dashed',dashedValue:[4,4]},true)];
   const dl=chart.getDataList();let i0=Math.max(0,ix(p,Math.min(c[0].x,c[1].x))),i1=Math.min(dl.length-1,ix(p,Math.max(c[0].x,c[1].x)));if(i1<i0)return [];
   let lo=Infinity,hi=-Infinity;for(let i=i0;i<=i1;i++){lo=Math.min(lo,dl[i].low);hi=Math.max(hi,dl[i].high)}if(!(hi>lo)){hi=lo*1.001+1e-9}
   const rows=Math.max(6,Math.min(200,r.rows||24)),step=(hi-lo)/rows,up=new Array(rows).fill(0),dn=new Array(rows).fill(0);
@@ -590,7 +590,7 @@ defTool('frvp','固定范围成交量分布','vp',2,(c,p,r)=>{if(c.length<2)retu
     for(let k=k0;k<=k1;k++){const a=Math.max(d.low,lo+k*step),b=Math.min(d.high,lo+(k+1)*step);if(b>a)arr[k]+=v*(b-a)/rg}}
   const tot=up.map((u,k)=>u+dn[k]),all=tot.reduce((a,b)=>a+b,0),half=p.barSpace.halfBar||2,xl=pxX(p,i0)-half,xr=pxX(p,i1)+half,W=xr-xl;
   const out=[RC(xl,pxY(p,hi),W,pxY(p,lo)-pxY(p,hi),rgba(colorOf(r),.04))];
-  if(!all)return out.concat([TX(xl+4,pxY(p,hi)-4,'这段时间没有成交量数据',colorOf(r))]);
+  if(!all)return out.concat([TX(xl+4,pxY(p,hi)-4,'No volume data in this range',colorOf(r))]);
   let poc=0;tot.forEach((v,k)=>{if(v>tot[poc])poc=k});
   let va=tot[poc],lk=poc,hk=poc;while(va<all*.7&&(lk>0||hk<rows-1)){const dnv=lk>0?tot[lk-1]:-1,upv=hk<rows-1?tot[hk+1]:-1;if(upv>=dnv){hk++;va+=upv}else{lk--;va+=dnv}}
   const max=tot[poc],len=Math.max(60,W*.3);
@@ -600,27 +600,27 @@ defTool('frvp','固定范围成交量分布','vp',2,(c,p,r)=>{if(c.length<2)retu
   out.push(L([{x:xl,y:yp},{x:xr,y:yp}],r,{size:(r.w||1)+.5},true),TAG(xr+4,yp,'POC '+fmt(lo+(poc+.5)*step),colorOf(r),'left','middle'),
     L([{x:xl,y:yh},{x:xr,y:yh}],r,{size:1,style:'dashed',dashedValue:[4,4]},true),TX(xr+4,yh,'VAH '+fmt(lo+(hk+1)*step),colorOf(r),'left','middle'),
     L([{x:xl,y:yl},{x:xr,y:yl}],r,{size:1,style:'dashed',dashedValue:[4,4]},true),TX(xr+4,yl,'VAL '+fmt(lo+lk*step),colorOf(r),'left','middle'));
-  return out},{ya:false,hint:'先后点开始和结束的 K 线，统计这段时间的成交量分布'});
+  return out},{ya:false,hint:'Click the first and last bar of the range'});
 
 /* notes and shapes */
-defTool('text','文字','note',1,(c,p,r)=>[{type:'text',attrs:{x:c[0].x,y:c[0].y,text:r.text||'文字',align:'left',baseline:'middle'},styles:Object.assign({},TXS,{color:colorOf(r),size:12+2*((r.w||1)-1),weight:600})}],{hint:'点一下放文字，再在下面的框里输入内容'});
-defTool('callout','标注框','note',2,(c,p,r)=>{if(c.length<2)return [];return [L([c[0],c[1]],r,{size:1}),{type:'text',attrs:{x:c[1].x,y:c[1].y,text:r.text||'备注',align:'center',baseline:'middle'},styles:Object.assign({},TXS,{color:C.bg,backgroundColor:colorOf(r),size:12,paddingLeft:8,paddingRight:8,paddingTop:5,paddingBottom:5,borderRadius:6})}]});
-defTool('pnote','价格标签','note',1,(c,p,r,o)=>[L([{x:c[0].x-14,y:c[0].y},c[0]],r,{size:1},true),TAG(c[0].x+4,c[0].y,(r.text?r.text+'  ':'')+fmt(vOf(o,0)),colorOf(r),'left','middle')],{xa:false});
-defTool('arrow','箭头','note',2,(c,p,r)=>c.length<2?[]:[L([c[0],c[1]],r,{size:(r.w||1)+.6}),head(c[0],c[1],r,10+2*(r.w||1)),...note(r,c[0].x,c[0].y+(c[0].y<c[1].y?-6:14),'center')]);
+defTool('text','Text','note',1,(c,p,r)=>[{type:'text',attrs:{x:c[0].x,y:c[0].y,text:r.text||'Text',align:'left',baseline:'middle'},styles:Object.assign({},TXS,{color:colorOf(r),size:12+2*((r.w||1)-1),weight:600})}],{hint:'Click to place, then type in the box below'});
+defTool('callout','Callout','note',2,(c,p,r)=>{if(c.length<2)return [];return [L([c[0],c[1]],r,{size:1}),{type:'text',attrs:{x:c[1].x,y:c[1].y,text:r.text||'Note',align:'center',baseline:'middle'},styles:Object.assign({},TXS,{color:C.bg,backgroundColor:colorOf(r),size:12,paddingLeft:8,paddingRight:8,paddingTop:5,paddingBottom:5,borderRadius:6})}]});
+defTool('pnote','Price Label','note',1,(c,p,r,o)=>[L([{x:c[0].x-14,y:c[0].y},c[0]],r,{size:1},true),TAG(c[0].x+4,c[0].y,(r.text?r.text+'  ':'')+fmt(vOf(o,0)),colorOf(r),'left','middle')],{xa:false});
+defTool('arrow','Arrow','note',2,(c,p,r)=>c.length<2?[]:[L([c[0],c[1]],r,{size:(r.w||1)+.6}),head(c[0],c[1],r,10+2*(r.w||1)),...note(r,c[0].x,c[0].y+(c[0].y<c[1].y?-6:14),'center')]);
 const mk=up=>(c,p,r)=>{const x=c[0].x,y=c[0].y,s=7+2*((r.w||1)-1),d=up?1:-1,b=y+d*6;
   return [PG([{x,y:b},{x:x-s,y:b+d*s*1.4},{x:x-s*.4,y:b+d*s*1.4},{x:x-s*.4,y:b+d*s*2.6},{x:x+s*.4,y:b+d*s*2.6},{x:x+s*.4,y:b+d*s*1.4},{x:x+s,y:b+d*s*1.4}],colorOf(r),false),...(r.text?[TX(x,b+d*(s*2.6+4),r.text,colorOf(r),'center',up?'top':'bottom')]:[])]};
-defTool('mkUp','向上标记','note',1,mk(true),{xa:false,ya:false});
-defTool('mkDn','向下标记','note',1,mk(false),{xa:false,ya:false});
-defTool('rect','矩形','note',2,(c,p,r,o)=>{if(c.length<2)return [];const x=Math.min(c[0].x,c[1].x),y=Math.min(c[0].y,c[1].y),w=Math.abs(c[1].x-c[0].x),h=Math.abs(c[1].y-c[0].y);
+defTool('mkUp','Arrow Mark Up','note',1,mk(true),{xa:false,ya:false});
+defTool('mkDn','Arrow Mark Down','note',1,mk(false),{xa:false,ya:false});
+defTool('rect','Rectangle','note',2,(c,p,r,o)=>{if(c.length<2)return [];const x=Math.min(c[0].x,c[1].x),y=Math.min(c[0].y,c[1].y),w=Math.abs(c[1].x-c[0].x),h=Math.abs(c[1].y-c[0].y);
   return [RC(x,y,w,h,rgba(colorOf(r),.13),false),L([{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h},{x,y}],r,{size:r.w||1},true),
     TX(x+6,y+14,(r.text?r.text+'  ':'')+fmt(Math.max(vOf(o,0),vOf(o,1)))+' – '+fmt(Math.min(vOf(o,0),vOf(o,1))),colorOf(r),'left','bottom')]});
-defTool('circle','圆形','note',2,(c,p,r)=>{if(c.length<2)return [];const R=Math.hypot(c[1].x-c[0].x,c[1].y-c[0].y);
+defTool('circle','Circle','note',2,(c,p,r)=>{if(c.length<2)return [];const R=Math.hypot(c[1].x-c[0].x,c[1].y-c[0].y);
   return [{type:'circle',attrs:{x:c[0].x,y:c[0].y,r:R},styles:{style:'fill',color:rgba(colorOf(r),.12)}},{type:'arc',ignoreEvent:true,attrs:{x:c[0].x,y:c[0].y,r:R,startAngle:0,endAngle:Math.PI*2},styles:LS(r)},...note(r,c[0].x,c[0].y,'center','middle')]});
-defTool('tri','三角形','note',3,(c,p,r)=>{if(c.length<2)return [];if(c.length<3)return [L([c[0],c[1]],r)];return [PG([c[0],c[1],c[2]],rgba(colorOf(r),.13),false),L([c[0],c[1],c[2],c[0]],r,null,true)]});
+defTool('tri','Triangle','note',3,(c,p,r)=>{if(c.length<2)return [];if(c.length<3)return [L([c[0],c[1]],r)];return [PG([c[0],c[1],c[2]],rgba(colorOf(r),.13),false),L([c[0],c[1],c[2],c[0]],r,null,true)]});
 /* brush: the full stroke is kept in rec.path; the two points are its first and last anchors and move it */
-defTool('brush','画笔','note',2,(c,p,r)=>{const path=r.path;if(!path||path.length<2||!chart)return c.length>1?[L([c[0],c[1]],r)]:[];
+defTool('brush','Brush','note',2,(c,p,r)=>{const path=r.path;if(!path||path.length<2||!chart)return c.length>1?[L([c[0],c[1]],r)]:[];
   const px=chart.convertToPixel(path.map(q=>({timestamp:q.t*1000,value:q.p})),{paneId:PANE});const dx=c[0].x-px[0].x,dy=c[0].y-px[0].y;
-  return [L(px.map(q=>({x:q.x+dx,y:q.y+dy})),r,{size:(r.w||1)+.5})]},{one:'brush',xa:false,ya:false,hint:'按住拖动画线，松开结束'});
+  return [L(px.map(q=>({x:q.x+dx,y:q.y+dy})),r,{size:(r.w||1)+.5})]},{one:'brush',xa:false,ya:false,hint:'Press and drag to draw, release to finish'});
 
 /* ---------- drawing state and events ---------- */
 let pending=null,lockAll=prefLock,hideAll=prefHide,clearArm=0;
@@ -641,7 +641,7 @@ function rebuild(){if(!chart)return;pending=null;chart.removeOverlay({groupId:'k
   if(sel&&!byId(sel))sel=null;selBar()}
 function refresh(r){if(chart&&r)chart.overrideOverlay({id:r.id,extendData:r,lock:!!(r.lock||lockAll),visible:!hideAll,points:r.pts.map(q=>({timestamp:(q.t||lastUt())*1000,value:q.p}))})}
 function drawn(o){const r=pending&&pending.id===o.id?pending:byId(o.id);if(!r)return;r.pts=toPts(o);pending=null;
-  if(r.pts.length<TOOLS[r.k].n){if(chart)chart.removeOverlay(o.id);toast('在同一个位置双击会提前结束画线，这条没画完，请接着重新点');setTool(r.k);return}
+  if(r.pts.length<TOOLS[r.k].n){if(chart)chart.removeOverlay(o.id);toast('A double-click ended the drawing early, so it was discarded. Click the points again.');setTool(r.k);return}
   if(!drawings.includes(r)){pushHist();drawings.push(r)}setTool('cursor',true);sel=r.id;selBar();save();
   if(r.k==='text'||r.k==='callout'){const n=$('#selNote');if(n){n.focus();n.select()}}}
 function moved(o){const r=byId(o.id);if(!r)return;const old=r.pts,np=toPts(o);
@@ -650,26 +650,26 @@ function moved(o){const r=byId(o.id);if(!r)return;const old=r.pts,np=toPts(o);
       if(dx||dy){const back=chart.convertFromPixel(px.map(q=>({x:q.x+dx,y:q.y+dy})),{paneId:PANE});r.path=back.map((q,i)=>({t:isFinite(q.timestamp)?Math.round(q.timestamp/1000):r.path[i].t,p:q.value}))}}catch(e){console.error(e)}}
   r.pts=np;if(moveStart&&moveStart!==JSON.stringify(drawings)){hist.push(moveStart);if(hist.length>80)hist.shift()}moveStart=null;save();selBar()}
 function pushHist(){hist.push(JSON.stringify(drawings));if(hist.length>80)hist.shift()}
-function undo(){if(pending){cancelDraw();return}if(!hist.length){toast('没有可撤销的操作');return}drawings=JSON.parse(hist.pop());rebuild();save()}
+function undo(){if(pending){cancelDraw();return}if(!hist.length){toast('Nothing to undo');return}drawings=JSON.parse(hist.pop());rebuild();save()}
 function cancelDraw(){if(pending&&chart)chart.removeOverlay(pending.id);pending=null}
 function setTool(t,keep){if(!keep)cancelDraw();tool=t;const T=TOOLS[t];
   for(const b of document.querySelectorAll('[data-tool]'))b.classList.toggle('on',b.dataset.tool===t);
   for(const b of document.querySelectorAll('#rail [data-g]'))b.classList.toggle('on',t==='cursor'?b.dataset.g==='cursor':!!T&&b.dataset.g===T.group);
   const cap=$('#cap');cap.hidden=!(T&&T.one);cap.style.cursor='crosshair';
-  const h=$('#hint');h.hidden=!T;if(T)h.textContent=T.label+'：'+(T.hint||(T.n===1?'点一下放置':'依次点 '+T.n+' 个点'))+'（Esc 取消）';
+  const h=$('#hint');h.hidden=!T;if(T)h.textContent=T.label+': '+(T.hint||(T.n===1?'click to place':'click '+T.n+' points'))+' (Esc to cancel)';
   if(T&&!T.one&&chart){sel=null;selBar();const r={id:uid(),k:t,pts:[],c:DEFC[t]||1,w:1,text:''};if(t==='frvp')r.rows=24;pending=r;
     const op=ovOpts(r);delete op.points;chart.createOverlay(op,PANE)}}
 function select(id){sel=id;selBar()}
 function delSel(){if(!sel)return;const r=byId(sel);if(!r)return;pushHist();drawings=drawings.filter(d=>d.id!==sel);if(chart)chart.removeOverlay(sel);sel=null;selBar();save()}
 function selBar(){const el=$('#selBar'),d=sel&&byId(sel);if(!d||!drawings.includes(d)){el.hidden=true;return}el.hidden=false;
   let o='<b class="selT">'+esc(TOOLS[d.k].label)+'</b>';
-  for(let i=1;i<=6;i++)o+='<button class="sw'+(d.c===i?' on':'')+'" data-c="'+i+'" style="background:var(--d'+i+')" aria-label="颜色 '+i+'"></button>';
-  o+='<span class="seg">'+[1,2,3].map(w=>'<button class="'+(d.w===w?'on':'')+'" data-w="'+w+'" aria-label="粗细 '+w+'"><i style="height:'+w+'px"></i></button>').join('')+'</span>';
-  o+='<button class="btn sm'+(d.dash?' on':'')+'" id="selDash">虚线</button><button class="btn sm'+(d.lock?' on':'')+'" id="selLock">'+(d.lock?'已锁定':'锁定')+'</button>';
-  if(d.k==='hline'||d.k==='hray'||d.k==='pnote')o+='<input class="px" id="selPx" data-i="0" inputmode="decimal" aria-label="价格" value="'+esc(fmt(d.pts[0].p))+'">';
-  if(d.k==='long'||d.k==='short')o+=['入场','止损','目标'].map((lb,i)=>'<label class="mini">'+lb+'<input class="px" data-i="'+i+'" inputmode="decimal" value="'+esc(fmt(d.pts[i].p))+'"></label>').join('');
-  if(d.k==='frvp')o+='<label class="mini">行数<input class="px" id="selRows" inputmode="numeric" value="'+(d.rows||24)+'"></label>';
-  o+='<input id="selNote" placeholder="'+(d.k==='text'||d.k==='callout'?'输入文字':'备注，例如：周线支撑')+'" value="'+esc(d.text||'')+'" aria-label="文字或备注"><button class="btn danger" id="selDel">删除</button>';
+  for(let i=1;i<=6;i++)o+='<button class="sw'+(d.c===i?' on':'')+'" data-c="'+i+'" style="background:var(--d'+i+')" aria-label="Color '+i+'"></button>';
+  o+='<span class="seg">'+[1,2,3].map(w=>'<button class="'+(d.w===w?'on':'')+'" data-w="'+w+'" aria-label="Width '+w+'"><i style="height:'+w+'px"></i></button>').join('')+'</span>';
+  o+='<button class="btn sm'+(d.dash?' on':'')+'" id="selDash">Dashed</button><button class="btn sm'+(d.lock?' on':'')+'" id="selLock">'+(d.lock?'Locked':'Lock')+'</button>';
+  if(d.k==='hline'||d.k==='hray'||d.k==='pnote')o+='<input class="px" id="selPx" data-i="0" inputmode="decimal" aria-label="Price" value="'+esc(fmt(d.pts[0].p))+'">';
+  if(d.k==='long'||d.k==='short')o+=['Entry','Stop','Target'].map((lb,i)=>'<label class="mini">'+lb+'<input class="px" data-i="'+i+'" inputmode="decimal" value="'+esc(fmt(d.pts[i].p))+'"></label>').join('');
+  if(d.k==='frvp')o+='<label class="mini">Rows<input class="px" id="selRows" inputmode="numeric" value="'+(d.rows||24)+'"></label>';
+  o+='<input id="selNote" placeholder="'+(d.k==='text'||d.k==='callout'?'Type text':'Note, e.g. weekly support')+'" value="'+esc(d.text||'')+'" aria-label="Text or note"><button class="btn danger" id="selDel">Delete</button>';
   el.innerHTML=o}
 $('#selBar').addEventListener('click',e=>{const d=byId(sel);if(!d)return;const b=e.target.closest('button');if(!b)return;
   if(b.dataset.c){pushHist();d.c=+b.dataset.c}else if(b.dataset.w){pushHist();d.w=+b.dataset.w}else if(b.id==='selDash'){pushHist();d.dash=!d.dash}else if(b.id==='selLock'){pushHist();d.lock=!d.lock}
@@ -682,12 +682,12 @@ $('#selBar').addEventListener('input',e=>{const d=byId(sel);if(!d)return;if(!not
   else if(t.id==='selRows'){const v=Math.round(num(t.value));if(v>=6&&v<=200)d.rows=v}
   else if(t.dataset.i!=null){const v=num(t.value),i=+t.dataset.i;if(isFinite(v)&&v>0&&d.pts[i])d.pts[i].p=v}
   refresh(d);save()});
-function setAllFlag(kind){if(kind==='lock'){lockAll=!lockAll;$('#lockBtn').classList.toggle('on',lockAll);toast(lockAll?'已锁定所有画线（不能拖动）':'已解除全部锁定')}
-  else{hideAll=!hideAll;$('#eyeBtn').classList.toggle('on',hideAll);toast(hideAll?'已隐藏所有画线':'已显示所有画线')}
+function setAllFlag(kind){if(kind==='lock'){lockAll=!lockAll;$('#lockBtn').classList.toggle('on',lockAll);toast(lockAll?'All drawings locked (cannot be dragged)':'All drawings unlocked')}
+  else{hideAll=!hideAll;$('#eyeBtn').classList.toggle('on',hideAll);toast(hideAll?'All drawings hidden':'All drawings shown')}
   savePrefs();for(const r of drawings)refresh(r)}
-function clearAll(){if(!drawings.length){toast('这个标的没有画线');return}
-  if(Date.now()-clearArm>3000){clearArm=Date.now();toast('再点一次删除这个标的的全部 '+drawings.length+' 条画线（可以撤销）');return}
-  clearArm=0;pushHist();drawings=[];rebuild();save();toast('已删除全部画线，按“撤销”可以恢复')}
+function clearAll(){if(!drawings.length){toast('No drawings on this symbol');return}
+  if(Date.now()-clearArm>3000){clearArm=Date.now();toast('Click again to remove all '+drawings.length+' drawings on this symbol (undo is available)');return}
+  clearArm=0;pushHist();drawings=[];rebuild();save();toast('All drawings removed. Press Undo to bring them back.')}
 function setMagnet(on){magnet=on;$('#magBtn').classList.toggle('on',magnet);savePrefs();if(chart)for(const r of drawings)chart.overrideOverlay({id:r.id,mode:magnet?'weak_magnet':'normal'})}
 
 /* one-click position tools and the brush catch the pointer themselves */
@@ -738,23 +738,23 @@ function cleanItems(arr){const out=[];
 let saveT=null;
 function save(){clearTimeout(saveT);const s=sym,items=drawings;saveT=setTimeout(()=>{saveT=null;writeDrawings(s,items)},700)}
 function flushSave(){if(saveT){clearTimeout(saveT);saveT=null;return writeDrawings(sym,drawings)}return Promise.resolve()}
-function writeDrawings(s,items){if(!s)return Promise.resolve();return store.set('dr-'+keyOf(s),{sym:s,items:clone(items),updated:Date.now()}).catch(e=>toast('画线保存失败：'+errMsg(e)))}
+function writeDrawings(s,items){if(!s)return Promise.resolve();return store.set('dr-'+keyOf(s),{sym:s,items:clone(items),updated:Date.now()}).catch(e=>toast('Could not save drawings: '+errMsg(e)))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});
 
 /* ---------- price data ---------- */
-async function savePx(s,iv,b){try{await local.set(pxKey(s,iv),packBars(s,iv,b))}catch(e){toast('本机空间不足，'+s+' 的'+IVL[iv]+'没有缓存：'+errMsg(e))}}
+async function savePx(s,iv,b){try{await local.set(pxKey(s,iv),packBars(s,iv,b))}catch(e){toast('Not enough browser storage; '+s+' '+IVL[iv]+' was not cached: '+errMsg(e))}}
 async function loadRaw(s){const r={'1d':[],'1h':[],'15m':[]};
   for(const iv of ['1d','1h','15m'])r[iv]=unpackBars(await local.get(pxKey(s,iv)).catch(()=>null));
   if(!r['1d'].length){const old=(await store.get('px-'+keyOf(s)).catch(()=>null))||(await local.get('px-'+keyOf(s)).catch(()=>null));
     const b=unpackBars(old);if(b.length){r['1d']=b;await savePx(s,'1d',b)}}
   const ent=folder.map.get(s);
   if(ent)for(const iv of Object.keys(ent)){try{const fh=ent[iv];const g=parseTable(await (fh.getFile?await fh.getFile():fh).text());const one=[...g.values()].find(x=>x.iv===iv)||[...g.values()][0];
-      if(one&&one.bars.length){r[iv]=mergeBars(r[iv],iv==='1d'&&one.iv!=='1d'?[]:one.bars);await savePx(s,iv,r[iv])}}catch(e){toast(s+' '+iv+' 文件读取失败：'+errMsg(e))}}
+      if(one&&one.bars.length){r[iv]=mergeBars(r[iv],iv==='1d'&&one.iv!=='1d'?[]:one.bars);await savePx(s,iv,r[iv])}}catch(e){toast('Could not read the '+s+' '+iv+' file: '+errMsg(e))}}
   return r}
 function noteInfo(s){meta.info=meta.info||{};const i={};for(const iv of ['1d','1h','15m'])if(raw[iv].length)i[iv]={n:raw[iv].length,to:raw[iv][raw[iv].length-1].ut};meta.info[s]=i}
 async function openSymbol(s,addToList){await flushSave();sym=s;$('#symName').textContent=s;select(null);setTool('cursor');hist=[];
   raw={'1d':[],'1h':[],'15m':[]};setData(false);
-  let r,d=null;try{[r,d]=await Promise.all([loadRaw(s),store.get('dr-'+keyOf(s))])}catch(e){toast('读取失败：'+errMsg(e));r={'1d':[],'1h':[],'15m':[]}}
+  let r,d=null;try{[r,d]=await Promise.all([loadRaw(s),store.get('dr-'+keyOf(s))])}catch(e){toast('Could not load: '+errMsg(e));r={'1d':[],'1h':[],'15m':[]}}
   if(sym!==s)return;
   raw=r;drawings=cleanItems(d&&d.items);
   if(!hasView(view)){const alt=['1d','1h','15m','4h','1w'].find(hasView);if(alt)view=alt}
@@ -773,8 +773,8 @@ $('#dirIn').addEventListener('change',async e=>{const files=[...e.target.files];
   if(symFile){try{const lines=(await symFile.text()).split(/\r?\n/);const h=splitRow(lines[0],',').map(x=>x.toLowerCase());const is=h.indexOf('symbol'),inm=h.indexOf('name'),ic=h.indexOf('class');
     for(const l of lines.slice(1)){if(!l.trim())continue;const r=splitRow(l,',');const s=(r[is]||'').toUpperCase();if(s)names.set(s,{n:r[inm]||'',c:r[ic]||''})}}catch(_){}}
   folder={map,names,count:map.size,root};
-  if(!map.size){toast('这个文件夹里没找到 1d / 1h / 15m 子文件夹的数据');return}
-  toast('已连接 '+root+'：'+map.size.toLocaleString()+' 个标的');
+  if(!map.size){toast('No data found in 1d / 1h / 15m subfolders of this folder');return}
+  toast('Connected '+root+': '+map.size.toLocaleString()+' symbols');
   if(sheetKind==='data')dataSheet();else if(sheetKind==='symbols')symbolsSheet();
   if(sym&&map.has(sym))openSymbol(sym);else if(!sym)symbolsSheet()});
 
@@ -783,14 +783,14 @@ const canRemember=!!window.showDirectoryPicker;let savedDir=null;
 function dirDb(){return new Promise((res,rej)=>{const r=indexedDB.open('kt-dir',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function saveDirHandle(h){try{const db=await dirDb();await new Promise((res,rej)=>{const t=db.transaction('h','readwrite');t.objectStore('h').put(h,'kt_data');t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
 async function loadDirHandle(){try{const db=await dirDb();return await new Promise((res,rej)=>{const r=db.transaction('h').objectStore('h').get('kt_data');r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}catch(e){return null}}
-async function connectHandle(h){toast('正在读取 '+h.name+' 的标的清单…');const map=new Map();let names=new Map();
+async function connectHandle(h){toast('Reading the symbol list in '+h.name+'…');const map=new Map();let names=new Map();
   for(const iv of ['1d','1h','15m']){let d;try{d=await h.getDirectoryHandle(iv)}catch(_){continue}
     for await(const [name,e] of d.entries()){if(e.kind!=='file'||!/\.csv$/i.test(name))continue;const s=name.replace(/\.csv$/i,'').toUpperCase();if(!map.has(s))map.set(s,{});map.get(s)[iv]=e}}
   try{const f=await (await h.getFileHandle('symbols.csv')).getFile();const lines=(await f.text()).split(/\r?\n/);const hd=splitRow(lines[0],',').map(x=>x.toLowerCase());const is=hd.indexOf('symbol'),inm=hd.indexOf('name'),ic=hd.indexOf('class');
     for(const l of lines.slice(1)){if(!l.trim())continue;const r=splitRow(l,',');const s=(r[is]||'').toUpperCase();if(s)names.set(s,{n:r[inm]||'',c:r[ic]||''})}}catch(_){}
-  if(!map.size){toast('这个文件夹里没找到 1d / 1h / 15m 子文件夹的数据');return false}
+  if(!map.size){toast('No data found in 1d / 1h / 15m subfolders of this folder');return false}
   folder={map,names,count:map.size,root:h.name,live:true};savedDir=null;
-  toast('已连接 '+h.name+'：'+map.size.toLocaleString()+' 个标的（每次打开都读最新文件）');
+  toast('Connected '+h.name+': '+map.size.toLocaleString()+' symbols (latest files are read every time)');
   if(sheetKind==='data')dataSheet();else if(sheetKind==='symbols')symbolsSheet();
   if(sym&&map.has(sym))openSymbol(sym);else if(!sym)symbolsSheet();return true}
 async function pickFolder(){if(!canRemember){$('#dirIn').click();return}
@@ -798,7 +798,7 @@ async function pickFolder(){if(!canRemember){$('#dirIn').click();return}
   await saveDirHandle(h);await connectHandle(h)}
 async function reconnectFolder(){const h=savedDir||await loadDirHandle();if(!h){pickFolder();return}
   try{if((await h.requestPermission({mode:'read'}))==='granted'){await connectHandle(h);return}}catch(_){}
-  toast('没有得到读取权限，请重新选择 kt_data 文件夹');pickFolder()}
+  toast('No read permission. Please pick the kt_data folder again.');pickFolder()}
 async function restoreFolder(){if(!canRemember)return;const h=await loadDirHandle();if(!h)return;
   try{if((await h.queryPermission({mode:'read'}))==='granted'){await connectHandle(h);return}}catch(_){return}
   savedDir=h;$('#reconBar').hidden=false;$('#reconName').textContent=h.name}
@@ -808,12 +808,12 @@ let sheetKind='';
 function openSheet(title,html,kind){$('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;sheetKind=kind;$('#sheet').hidden=false}
 function closeSheet(){$('#sheet').hidden=true;sheetKind=''}
 $('#sheetX').onclick=closeSheet;$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-const infoTxt=s=>{const i=meta.info&&meta.info[s];if(!i||!Object.keys(i).length)return folder.map.has(s)?'在数据文件夹里':'还没有缓存数据';
-  return Object.keys(i).map(iv=>IVL[iv]+' 到 '+fmtUT(i[iv].to,iv==='1d'?'1d':'15m').slice(0,iv==='1d'?10:16)).join(' · ')};
-function symbolsSheet(){const rows=meta.symbols.map(s=>'<li><button class="main" data-open="'+esc(s)+'"><b>'+esc(s)+'</b><small>'+esc(infoTxt(s))+'</small></button><button class="btn danger" data-del="'+esc(s)+'">移除</button></li>').join('');
-  openSheet('标的',
-  '<div class="field"><label for="q">'+(folder.count?'在数据文件夹的 '+folder.count.toLocaleString()+' 个标的里搜索':'搜索（先在“数据”里连接数据文件夹）')+'</label><input id="q" autocomplete="off" autocapitalize="characters" placeholder="代码或名称，例如 NVDA、BTC、黄金"></div><ul class="list res" id="qRes"></ul>'+
-  '<h3>自选（'+meta.symbols.length+'）</h3>'+(rows?'<ul class="list">'+rows+'</ul>':'<p>还没有自选。搜索后点一下就会加入。</p>'),'symbols')}
+const infoTxt=s=>{const i=meta.info&&meta.info[s];if(!i||!Object.keys(i).length)return folder.map.has(s)?'In the data folder':'Not cached yet';
+  return Object.keys(i).map(iv=>IVL[iv]+' to '+fmtUT(i[iv].to,iv==='1d'?'1d':'15m').slice(0,iv==='1d'?10:16)).join(' · ')};
+function symbolsSheet(){const rows=meta.symbols.map(s=>'<li><button class="main" data-open="'+esc(s)+'"><b>'+esc(s)+'</b><small>'+esc(infoTxt(s))+'</small></button><button class="btn danger" data-del="'+esc(s)+'">Remove</button></li>').join('');
+  openSheet('Symbols',
+  '<div class="field"><label for="q">'+(folder.count?'Search '+folder.count.toLocaleString()+' symbols in the data folder':'Search (connect the data folder under Data first)')+'</label><input id="q" autocomplete="off" autocapitalize="characters" placeholder="Symbol or name, e.g. NVDA, BTC, GLD"></div><ul class="list res" id="qRes"></ul>'+
+  '<h3>Watchlist ('+meta.symbols.length+')</h3>'+(rows?'<ul class="list">'+rows+'</ul>':'<p>Your watchlist is empty. Search and tap a symbol to add it.</p>'),'symbols')}
 function searchRes(q){q=q.trim().toUpperCase();const el=$('#qRes');if(!el)return;if(!q){el.innerHTML='';return}
   const hits=[];
   for(const s of folder.map.keys()){if(s.startsWith(q))hits.push([s===q+'-USD'?-1:0,s])}  // typing BTC shows the coin (BTC-USD) before the US ticker BTC
@@ -822,69 +822,69 @@ function searchRes(q){q=q.trim().toUpperCase();const el=$('#qRes');if(!el)return
   const list=hits.slice(0,40);
   if(!list.length&&meta.symbols.some(s=>s.includes(q)))for(const s of meta.symbols.filter(s=>s.includes(q)))list.push([0,s]);
   el.innerHTML=list.length?list.map(([,s])=>{const v=folder.names.get(s);const ivs=folder.map.has(s)?Object.keys(folder.map.get(s)).join(' / '):'';
-    const cls=v&&v.c?v.c:(/-USD$/.test(s)?'加密货币':'');
-    return '<li><button class="main" data-add="'+esc(s)+'"><b>'+esc(s)+(v&&v.n?' · '+esc(v.n):'')+'</b><small>'+esc((cls?cls+' · ':'')+ivs)+'</small></button></li>'}).join(''):'<li><span class="note">'+(folder.count?'没有找到':'先在“数据”里连接数据文件夹')+'</span></li>'}
+    const CLS={'美股':'US stock','加密货币':'Crypto','ETF':'ETF'},cls=v&&v.c?(CLS[v.c]||v.c):(/-USD$/.test(s)?'Crypto':'');
+    return '<li><button class="main" data-add="'+esc(s)+'"><b>'+esc(s)+(v&&v.n?' · '+esc(v.n):'')+'</b><small>'+esc((cls?cls+' · ':'')+ivs)+'</small></button></li>'}).join(''):'<li><span class="note">'+(folder.count?'No matches':'Connect the data folder under Data first')+'</span></li>'}
 function dataSheet(){
-  openSheet('数据',
-  '<h3>1. 连接数据文件夹（电脑）</h3><p>选择 Colab 下载到 Google Drive 的 <code>kt_data</code> 文件夹。电脑装了 Google Drive 客户端，它就在“我的云端硬盘”里；没装的话，可以先把这个文件夹下载到电脑。'+(canRemember?'选过一次之后会记住这个文件夹，以后打开页面只要点一下“重新连接”并允许读取；每次打开标的都直接读文件夹里最新的数据。':'这个浏览器每次打开页面都需要重新选一次（Chrome 或 Edge 可以记住文件夹）。')+'打开过的标的会缓存在这个浏览器里。</p>'+
-  '<div class="row"><button class="btn primary" id="pickDir">选择 kt_data 文件夹</button>'+(savedDir?'<button class="btn" id="reDir">重新连接上次的 '+esc(savedDir.name)+'</button>':'')+'<span class="badge">'+(folder.count?'已连接 '+esc(folder.root)+'：'+folder.count.toLocaleString()+' 个标的':'未连接')+'</span></div>'+
-  '<h3>2. 上传 CSV（手机或电脑）</h3><p>可以一次选多个文件：Drive 里 <code>kt_data/15m/NVDA.csv</code> 这类单个标的文件、自选打包的 <code>kt_pack.csv</code>，或者其他网站导出的 CSV。时间周期会自动识别，新数据会合并到已有数据里。</p>'+
-  '<div class="field"><label for="impFile">选择文件</label><input id="impFile" type="file" multiple accept=".csv,.txt,text/csv,text/plain"></div>'+
-  '<div class="field"><label for="impText">或者粘贴表格内容</label><textarea id="impText" placeholder="Time,Open,High,Low,Close,Volume&#10;2026-11-27T14:30:00Z,180.1,181.2,179.9,180.8,1200000"></textarea></div>'+
-  '<div class="field"><label for="impSym">标的代码（文件里没有 Symbol 列、文件名也不是代码时才需要填）</label><input id="impSym" autocapitalize="characters" placeholder="例如 NVDA"></div>'+
-  '<div class="row"><button class="btn primary" id="impGo">导入</button><span class="note" id="impMsg"></span></div>'+
-  '<h3>3. 画线和自选存在哪里</h3><p>价格数据只缓存在当前浏览器里。画线和自选可以：云端同步（存在你 Claude 账号下，只有你能看到，手机和电脑共用），或者只存本机。随时可以在“画线”里导出成文件存到 Google Drive。</p>'+
-  '<div class="row"><button class="btn'+(store&&store===cloud?' primary':'')+'" data-st="cloud"'+(cloud?'':' disabled')+'>云端同步</button><button class="btn'+(store&&store===local?' primary':'')+'" data-st="local">只存本机</button><span class="note" id="stMsg">'+(cloud?'':'现在连不上云端')+'</span></div>','data')}
-async function switchStorage(to){const dst=to==='cloud'?cloud:local;if(!dst){toast('现在连不上云端');return}if(dst===store)return;
+  openSheet('Data',
+  '<h3>1. Connect the data folder (computer)</h3><p>Pick the <code>kt_data</code> folder that Colab downloads into Google Drive. With Google Drive for desktop installed it is under My Drive; otherwise download the folder to your computer first. '+(canRemember?'The folder is remembered after the first pick: next time just click Reconnect and allow reading. Each symbol you open is read from the latest file in the folder. ':'This browser needs the folder picked again on every visit (Chrome or Edge can remember it). ')+'Symbols you open are cached in this browser.</p>'+
+  '<div class="row"><button class="btn primary" id="pickDir">Pick kt_data folder</button>'+(savedDir?'<button class="btn" id="reDir">Reconnect '+esc(savedDir.name)+'</button>':'')+'<span class="badge">'+(folder.count?'Connected '+esc(folder.root)+': '+folder.count.toLocaleString()+' symbols':'Not connected')+'</span></div>'+
+  '<h3>2. Upload CSV (phone or computer)</h3><p>You can pick several files at once: single-symbol files such as <code>kt_data/15m/NVDA.csv</code> from Drive, the watchlist pack <code>kt_pack.csv</code>, or CSVs exported from other sites. The timeframe is detected automatically and new rows are merged into existing data.</p>'+
+  '<div class="field"><label for="impFile">Choose files</label><input id="impFile" type="file" multiple accept=".csv,.txt,text/csv,text/plain"></div>'+
+  '<div class="field"><label for="impText">Or paste table content</label><textarea id="impText" placeholder="Time,Open,High,Low,Close,Volume&#10;2026-11-27T14:30:00Z,180.1,181.2,179.9,180.8,1200000"></textarea></div>'+
+  '<div class="field"><label for="impSym">Symbol (only needed when the file has no Symbol column and the file name is not the symbol)</label><input id="impSym" autocapitalize="characters" placeholder="e.g. NVDA"></div>'+
+  '<div class="row"><button class="btn primary" id="impGo">Import</button><span class="note" id="impMsg"></span></div>'+
+  '<h3>3. Where drawings and the watchlist are kept</h3><p>Price data is only cached in this browser. Drawings and the watchlist can use cloud sync (kept under your Claude account, visible only to you, shared by phone and computer) or stay in this browser only. You can export them to a file for Google Drive at any time under Drawings.</p>'+
+  '<div class="row"><button class="btn'+(store&&store===cloud?' primary':'')+'" data-st="cloud"'+(cloud?'':' disabled')+'>Cloud sync</button><button class="btn'+(store&&store===local?' primary':'')+'" data-st="local">This browser only</button><span class="note" id="stMsg">'+(cloud?'':'Cloud is not reachable right now')+'</span></div>','data')}
+async function switchStorage(to){const dst=to==='cloud'?cloud:local;if(!dst){toast('Cloud is not reachable right now');return}if(dst===store)return;
   const msg=$('#stMsg');await flushSave();
-  try{meta=await copyAll(store,dst,meta,(i,n)=>{if(msg)msg.textContent='复制中 '+i+'/'+n})}catch(e){if(msg)msg.textContent='复制失败：'+errMsg(e);return}
-  store=dst;try{localStorage.setItem('kt:storage',to)}catch(e){}setSync(store.mode);dataSheet();toast(to==='cloud'?'已切换到云端同步':'已切换到只存本机')}
+  try{meta=await copyAll(store,dst,meta,(i,n)=>{if(msg)msg.textContent='Copying '+i+'/'+n})}catch(e){if(msg)msg.textContent='Copy failed: '+errMsg(e);return}
+  store=dst;try{localStorage.setItem('kt:storage',to)}catch(e){}setSync(store.mode);dataSheet();toast(to==='cloud'?'Switched to cloud sync':'Switched to this browser only')}
 function symFromName(name){const b=String(name||'').replace(/\.(csv|txt)$/i,'');if(!b||/historical|data|pack|price|download|export|\s/i.test(b))return '';return /^[A-Za-z0-9.^=\-]{1,20}$/.test(b)?b.toUpperCase():''}
 async function doImport(){const msg=$('#impMsg'),btn=$('#impGo');const typed=($('#impSym').value||'').trim().toUpperCase().slice(0,24);
   const srcs=[];for(const f of $('#impFile').files)srcs.push({name:f.name,file:f});
   const pasted=$('#impText').value;if(pasted.trim())srcs.push({name:'',text:pasted});
-  if(!srcs.length){msg.textContent='选文件，或者粘贴内容';return}
+  if(!srcs.length){msg.textContent='Choose files or paste content';return}
   btn.disabled=true;const jobs=new Map(),errs=[];
-  for(let i=0;i<srcs.length;i++){const sr=srcs[i];msg.textContent='读取中 '+(i+1)+'/'+srcs.length;
-    let g;try{g=parseTable(sr.text!=null?sr.text:await sr.file.text())}catch(e){errs.push((sr.name||'粘贴内容')+'：'+errMsg(e));continue}
+  for(let i=0;i<srcs.length;i++){const sr=srcs[i];msg.textContent='Reading '+(i+1)+'/'+srcs.length;
+    let g;try{g=parseTable(sr.text!=null?sr.text:await sr.file.text())}catch(e){errs.push((sr.name||'Pasted content')+': '+errMsg(e));continue}
     for(const x of g.values()){const s=x.sym||typed||symFromName(sr.name);
-      if(!s){errs.push((sr.name||'粘贴内容')+'：需要填标的代码');continue}
-      if(!x.iv){errs.push(s+'：只支持 15 分钟、1 小时和日线数据');continue}
+      if(!s){errs.push((sr.name||'Pasted content')+': symbol needed');continue}
+      if(!x.iv){errs.push(s+': only 15m, 1H and daily data are supported');continue}
       const k=s+'|'+x.iv;jobs.set(k,jobs.has(k)?mergeBars(jobs.get(k),x.bars):x.bars)}}
   let n=0;const syms=new Set();
-  for(const [k,b] of jobs){const [s,iv]=k.split('|');msg.textContent='保存中 '+(++n)+'/'+jobs.size+'：'+s+' '+IVL[iv];
+  for(const [k,b] of jobs){const [s,iv]=k.split('|');msg.textContent='Saving '+(++n)+'/'+jobs.size+': '+s+' '+IVL[iv];
     const old=unpackBars(await local.get(pxKey(s,iv)).catch(()=>null));const mb=mergeBars(old,b);await savePx(s,iv,mb);syms.add(s);
     meta.info=meta.info||{};meta.info[s]=meta.info[s]||{};meta.info[s][iv]={n:mb.length,to:mb[mb.length-1].ut}}
   btn.disabled=false;
-  if(!syms.size){msg.textContent=errs.join('；')||'没有导入任何数据';return}
+  if(!syms.size){msg.textContent=errs.join('; ')||'Nothing was imported';return}
   for(const s of syms)if(!meta.symbols.includes(s))meta.symbols.push(s);await saveMeta();
-  msg.textContent=errs.length?'部分没导入：'+errs.join('；'):'';if(!errs.length)closeSheet();
+  msg.textContent=errs.length?'Some items were not imported: '+errs.join('; '):'';if(!errs.length)closeSheet();
   const first=[...syms][0];await openSymbol(syms.has(sym)?sym:first);
-  toast('已导入 '+syms.size+' 个标的（'+jobs.size+' 组数据）')}
-function describe(d){const p=d.pts;if(d.k==='long'||d.k==='short')return '入场 '+fmt(p[0].p)+' · 止损 '+fmt(p[1].p)+' · 目标 '+fmt(p[2].p);
+  toast('Imported '+syms.size+' symbols ('+jobs.size+' data sets)')}
+function describe(d){const p=d.pts;if(d.k==='long'||d.k==='short')return 'Entry '+fmt(p[0].p)+' · Stop '+fmt(p[1].p)+' · Target '+fmt(p[2].p);
   if(p.length===1)return fmt(p[0].p);
-  return fmt(p[0].p)+' → '+fmt(p[p.length-1].p)+(p[0].t?'（'+esc(fmtUT(p[0].t,'15m'))+' 起）':'')}
+  return fmt(p[0].p)+' → '+fmt(p[p.length-1].p)+(p[0].t?' (from '+esc(fmtUT(p[0].t,'15m'))+')':'')}
 function drawSheet(){const key=d=>d.pts[d.pts.length-1].p;const list=drawings.slice().sort((a,b)=>key(b)-key(a)).map(d=>
-  '<li><span class="dot" style="background:'+st(d.c)+'"></span><button class="main" data-sel="'+esc(d.id)+'"><b>'+esc(TOOLS[d.k].label)+(d.text?' · '+esc(d.text):'')+'</b><small>'+describe(d)+'</small></button><button class="btn danger" data-rm="'+esc(d.id)+'">删除</button></li>').join('');
-  openSheet(sym?sym+' 的画线（'+drawings.length+'）':'画线',
-  (sym?(list?'<ul class="list">'+list+'</ul>':'<p>这个标的还没有画线。左边（手机在上方）的工具栏里有全部画线工具。</p>')+
-  '<h3>批量添加水平线</h3><p>每行一个价位，后面可以跟备注。</p><div class="field"><textarea id="bulk" placeholder="182.50 周线支撑&#10;205 前高"></textarea></div><button class="btn primary" id="bulkGo">添加</button>':'')+
-  '<h3>导出和导入</h3><p>画线和价格数据分开保存。导出会生成一个包含所有标的画线的文件，存到 Google Drive 就是备份；在另一台设备上导入它，画线就同步过去了。导入会用文件里的内容替换同名标的的画线。旧版导出的画线文件也可以导入。</p>'+
-  '<div class="row"><button class="btn primary" id="exGo">导出画线文件</button><button class="btn" id="exCopy">复制为文字</button><button class="btn" id="imGo">导入画线文件</button></div>'+
-  '<div class="field"><textarea id="bkText" placeholder="也可以把导出的文字粘贴到这里，再点“从文字恢复”"></textarea></div><button class="btn" id="bkRestore">从文字恢复</button> <span class="note" id="bkMsg"></span>','draw')}
+  '<li><span class="dot" style="background:'+st(d.c)+'"></span><button class="main" data-sel="'+esc(d.id)+'"><b>'+esc(TOOLS[d.k].label)+(d.text?' · '+esc(d.text):'')+'</b><small>'+describe(d)+'</small></button><button class="btn danger" data-rm="'+esc(d.id)+'">Delete</button></li>').join('');
+  openSheet(sym?sym+' drawings ('+drawings.length+')':'Drawings',
+  (sym?(list?'<ul class="list">'+list+'</ul>':'<p>No drawings on this symbol yet. All drawing tools are in the toolbar on the left (at the top on a phone).</p>')+
+  '<h3>Add horizontal lines in bulk</h3><p>One price per line, optionally followed by a note.</p><div class="field"><textarea id="bulk" placeholder="182.50 weekly support&#10;205 prior high"></textarea></div><button class="btn primary" id="bulkGo">Add</button>':'')+
+  '<h3>Export and import</h3><p>Drawings are stored separately from price data. Export creates one file with the drawings of every symbol; keep it in Google Drive as a backup, or import it on another device to copy the drawings there. Importing replaces the drawings of the same symbols. Files exported by the older version can be imported too.</p>'+
+  '<div class="row"><button class="btn primary" id="exGo">Export drawings file</button><button class="btn" id="exCopy">Copy as text</button><button class="btn" id="imGo">Import drawings file</button></div>'+
+  '<div class="field"><textarea id="bkText" placeholder="Or paste exported text here, then click Restore from text"></textarea></div><button class="btn" id="bkRestore">Restore from text</button> <span class="note" id="bkMsg"></span>','draw')}
 async function allDrawings(){await flushSave();const out={app:'kt',v:3,at:new Date().toISOString(),symbols:{}};
   for(const s of meta.symbols){const d=s===sym?{items:drawings}:await store.get('dr-'+keyOf(s)).catch(()=>null);if(d&&d.items&&d.items.length)out.symbols[s]=cleanItems(d.items)}
   return out}
-async function restoreDrawings(o){const m=$('#bkMsg');if(!o||o.app!=='kt'||!o.symbols){if(m)m.textContent='这不是本工具导出的画线文件';return}
+async function restoreDrawings(o){const m=$('#bkMsg');if(!o||o.app!=='kt'||!o.symbols){if(m)m.textContent='This is not a drawings file from this tool';return}
   let n=0,k=0;for(const s0 of Object.keys(o.symbols)){const s=String(s0).trim().toUpperCase().slice(0,24);const items=cleanItems(o.symbols[s0]);if(!s)continue;
     if(!meta.symbols.includes(s))meta.symbols.push(s);await store.set('dr-'+keyOf(s),{sym:s,items,updated:Date.now()}).catch(()=>{});n+=items.length;k++;if(s===sym){drawings=items;hist=[];rebuild()}}
-  await saveMeta();if(m)m.textContent='已导入 '+k+' 个标的、'+n+' 条画线';toast('已导入 '+n+' 条画线');if(!sym&&meta.symbols[0])openSymbol(meta.symbols[0])}
-$('#drIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(_){toast('文件格式不对');return}restoreDrawings(o)});
+  await saveMeta();if(m)m.textContent='Imported '+n+' drawings for '+k+' symbols';toast('Imported '+n+' drawings');if(!sym&&meta.symbols[0])openSymbol(meta.symbols[0])}
+$('#drIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(_){toast('Wrong file format');return}restoreDrawings(o)});
 $('#sheetBody').addEventListener('input',e=>{if(e.target.id==='q')searchRes(e.target.value)});
 $('#sheetBody').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.open){closeSheet();openSymbol(t.dataset.open)}
   else if(t.dataset.add){closeSheet();openSymbol(t.dataset.add,true)}
-  else if(t.dataset.del){const s=t.dataset.del;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='确认移除';return}
+  else if(t.dataset.del){const s=t.dataset.del;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Confirm remove';return}
     meta.symbols=meta.symbols.filter(x=>x!==s);if(meta.last===s)meta.last=meta.symbols[0]||null;await saveMeta();
     if(sym===s){if(meta.last)openSymbol(meta.last);else showNone()}symbolsSheet()}
   else if(t.id==='pickDir')pickFolder();
@@ -895,28 +895,28 @@ $('#sheetBody').addEventListener('click',async e=>{const t=e.target.closest('but
   else if(t.dataset.rm){pushHist();drawings=drawings.filter(d=>d.id!==t.dataset.rm);if(chart)chart.removeOverlay(t.dataset.rm);if(sel===t.dataset.rm)select(null);save();drawSheet()}
   else if(t.id==='bulkGo'){const lines=$('#bulk').value.split(/\n/);let n=0;pushHist();
     for(const l of lines){const m=l.trim().match(/^([\d,]*\.?\d+)\s*(.*)$/);if(!m)continue;const p=num(m[1]);if(!(p>0))continue;drawings.push({id:uid(),k:'hline',pts:[{t:lastUt(),p}],c:2,w:1,text:m[2].slice(0,60)});n++}
-    if(!n){hist.pop();toast('没有读到价位');return}rebuild();save();drawSheet();toast('已添加 '+n+' 条水平线')}
+    if(!n){hist.pop();toast('No prices found');return}rebuild();save();drawSheet();toast('Added '+n+' horizontal lines')}
   else if(t.id==='exGo'){const o=await allDrawings();const d=new Date();const name='kt_drawings_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
     let dl=null;try{dl=window.claude&&claude.use?await claude.use('downloads'):null}catch(_){}
-    if(!dl&&!window.claude){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('#bkMsg').textContent='已导出 '+name+'，把它存到 Google Drive 即可';return}catch(_){}}
-    if(!dl){$('#bkText').value=JSON.stringify(o);$('#bkMsg').textContent='这里不能直接下载文件，已把内容放进上面的框，可以复制保存';return}
-    try{await dl.save({filename:name,data:JSON.stringify(o)});$('#bkMsg').textContent='已导出 '+name+'，把它存到 Google Drive 即可'}
-    catch(err){const c=err&&err.code;$('#bkMsg').textContent=c==='declined'?'已取消':c==='host_unavailable'?'这个 App 不能保存文件，请在浏览器或电脑上打开再导出，或用“复制为文字”':'导出失败：'+errMsg(err)}}
-  else if(t.id==='exCopy'){const s=JSON.stringify(await allDrawings());$('#bkText').value=s;try{await navigator.clipboard.writeText(s);$('#bkMsg').textContent='已复制到剪贴板'}catch(_){$('#bkMsg').textContent='请手动全选上面的文字复制'}}
+    if(!dl&&!window.claude){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('#bkMsg').textContent='Exported '+name+'. Save it to Google Drive.';return}catch(_){}}
+    if(!dl){$('#bkText').value=JSON.stringify(o);$('#bkMsg').textContent='Files cannot be downloaded here, so the content is in the box above for you to copy';return}
+    try{await dl.save({filename:name,data:JSON.stringify(o)});$('#bkMsg').textContent='Exported '+name+'. Save it to Google Drive.'}
+    catch(err){const c=err&&err.code;$('#bkMsg').textContent=c==='declined'?'Cancelled':c==='host_unavailable'?'This app cannot save files. Open the page in a browser or on a computer to export, or use Copy as text.':'Export failed: '+errMsg(err)}}
+  else if(t.id==='exCopy'){const s=JSON.stringify(await allDrawings());$('#bkText').value=s;try{await navigator.clipboard.writeText(s);$('#bkMsg').textContent='Copied to the clipboard'}catch(_){$('#bkMsg').textContent='Please select all the text above and copy it'}}
   else if(t.id==='imGo')$('#drIn').click();
-  else if(t.id==='bkRestore'){let o;try{o=JSON.parse($('#bkText').value)}catch(_){$('#bkMsg').textContent='内容格式不对';return}restoreDrawings(o)}});
+  else if(t.id==='bkRestore'){let o;try{o=JSON.parse($('#bkText').value)}catch(_){$('#bkMsg').textContent='Wrong content format';return}restoreDrawings(o)}});
 
 /* ---------- drawing tool rail (TradingView-style groups) ---------- */
 const fly=$('#fly');let flyG=null;
 function closeFly(){fly.hidden=true;flyG=null}
 function openFly(g,btn){if(flyG===g){closeFly();return}flyG=g;const name=(GROUPS.find(x=>x[0]===g)||[])[1]||'';
-  fly.innerHTML='<div class="flyH">'+esc(name)+'</div>'+Object.values(TOOLS).filter(t=>t.group===g).map(t=>'<button data-tool="'+t.k+'"'+(tool===t.k?' class="on"':'')+'>'+esc(t.label)+'<small>'+(t.one==='pos'?'点 1 下':t.one==='brush'?'拖动':'点 '+t.n+' 下')+'</small></button>').join('');
+  fly.innerHTML='<div class="flyH">'+esc(name)+'</div>'+Object.values(TOOLS).filter(t=>t.group===g).map(t=>'<button data-tool="'+t.k+'"'+(tool===t.k?' class="on"':'')+'>'+esc(t.label)+'<small>'+(t.one==='pos'?'1 click':t.one==='brush'?'drag':t.n+(t.n===1?' click':' clicks'))+'</small></button>').join('');
   fly.hidden=false;const sb=$('.stage').getBoundingClientRect(),bb=btn.getBoundingClientRect();
   if(innerWidth>=700){fly.style.left=(bb.right-sb.left+6)+'px';fly.style.top=Math.max(6,Math.min(bb.top-sb.top,sb.height-fly.offsetHeight-6))+'px'}
   else{fly.style.left=Math.max(6,Math.min(bb.left-sb.left,sb.width-fly.offsetWidth-6))+'px';fly.style.top=(bb.bottom-sb.top+6)+'px'}}
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.g==='cursor'){closeFly();setTool('cursor');return}
-  if(b.dataset.g){if(!bars.length){toast('先载入数据');return}openFly(b.dataset.g,b);return}
+  if(b.dataset.g){if(!bars.length){toast('Load data first');return}openFly(b.dataset.g,b);return}
   closeFly();
   if(b.id==='magBtn')setMagnet(!magnet);
   else if(b.id==='lockBtn')setAllFlag('lock');
@@ -940,16 +940,16 @@ $('#emptyBtn').onclick=()=>{const a=$('#emptyBtn').dataset.act||'data';if(a.star
 if(chart)new ResizeObserver(()=>chart.resize()).observe(chartEl);
 
 /* ---------- start ---------- */
-function setSync(mode){const s=$('#sync');s.classList.toggle('on',mode==='cloud');$('#syncTxt').textContent=mode==='cloud'?'云端同步':mode==='local'?'仅本机':'连接中'}
+function setSync(mode){const s=$('#sync');s.classList.toggle('on',mode==='cloud');$('#syncTxt').textContent=mode==='cloud'?'Cloud sync':mode==='local'?'This browser':'Connecting'}
 async function init(){applyTheme();
   local=await makeLocal();
   let db=null,id=null;
   try{if(window.claude&&claude.use){db=await claude.use('db');const u=await claude.use('user');id=u?await u.id():null}}catch(e){}
-  if(db&&id){const c=cloudStore(db,id);try{await c.get('meta');cloud=c}catch(e){toast('云端暂时连不上，先用本机存储')}}
+  if(db&&id){const c=cloudStore(db,id);try{await c.get('meta');cloud=c}catch(e){toast('Cloud is unreachable for now; using this browser')}}
   let pref='cloud';try{pref=localStorage.getItem('kt:storage')||'cloud'}catch(e){}
   store=pref==='cloud'&&cloud?cloud:local;
   let m=await store.get('meta').catch(()=>null);
-  if(store===cloud&&!m){const lm=await local.get('meta').catch(()=>null);if(lm&&lm.symbols&&lm.symbols.length){try{m=await copyAll(local,cloud,lm);toast('已把本机的画线和自选搬到云端')}catch(e){}}}
+  if(store===cloud&&!m){const lm=await local.get('meta').catch(()=>null);if(lm&&lm.symbols&&lm.symbols.length){try{m=await copyAll(local,cloud,lm);toast('Moved this browser\'s drawings and watchlist to the cloud')}catch(e){}}}
   meta=Object.assign({symbols:[],last:null,info:{}},m||{});setSync(store.mode);
   const s=meta.last&&meta.symbols.includes(meta.last)?meta.last:meta.symbols[0];
   if(s)await openSymbol(s);else showNone()}
