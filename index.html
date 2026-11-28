@@ -610,13 +610,14 @@ function symbolsSheet(){const rows=meta.symbols.map(s=>'<li><button class="main"
   '<h3>自选（'+meta.symbols.length+'）</h3>'+(rows?'<ul class="list">'+rows+'</ul>':'<p>还没有自选。搜索后点一下就会加入。</p>'),'symbols')}
 function searchRes(q){q=q.trim().toUpperCase();const el=$('#qRes');if(!el)return;if(!q){el.innerHTML='';return}
   const hits=[];
-  for(const s of folder.map.keys()){if(s.startsWith(q))hits.push([0,s])}
+  for(const s of folder.map.keys()){if(s.startsWith(q))hits.push([s===q+'-USD'?-1:0,s])}  // typing BTC shows the coin (BTC-USD) before the US ticker BTC
   if(hits.length<40)for(const [s,v] of folder.names){if(!s.startsWith(q)&&folder.map.has(s)&&(s.includes(q)||v.n.toUpperCase().includes(q)))hits.push([1,s]);if(hits.length>200)break}
   hits.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length||(a[1]<b[1]?-1:1));
   const list=hits.slice(0,40);
   if(!list.length&&meta.symbols.some(s=>s.includes(q)))for(const s of meta.symbols.filter(s=>s.includes(q)))list.push([0,s]);
   el.innerHTML=list.length?list.map(([,s])=>{const v=folder.names.get(s);const ivs=folder.map.has(s)?Object.keys(folder.map.get(s)).join(' / '):'';
-    return '<li><button class="main" data-add="'+esc(s)+'"><b>'+esc(s)+(v&&v.n?' · '+esc(v.n):'')+'</b><small>'+esc((v&&v.c?v.c+' · ':'')+ivs)+'</small></button></li>'}).join(''):'<li><span class="note">'+(folder.count?'没有找到':'先在“数据”里连接数据文件夹')+'</span></li>'}
+    const cls=v&&v.c?v.c:(/-USD$/.test(s)?'加密货币':'');
+    return '<li><button class="main" data-add="'+esc(s)+'"><b>'+esc(s)+(v&&v.n?' · '+esc(v.n):'')+'</b><small>'+esc((cls?cls+' · ':'')+ivs)+'</small></button></li>'}).join(''):'<li><span class="note">'+(folder.count?'没有找到':'先在“数据”里连接数据文件夹')+'</span></li>'}
 function dataSheet(){
   openSheet('数据',
   '<h3>1. 连接数据文件夹（电脑）</h3><p>选择 Colab 下载到 Google Drive 的 <code>kt_data</code> 文件夹。电脑装了 Google Drive 客户端，它就在“我的云端硬盘”里；没装的话，可以先把这个文件夹下载到电脑。'+(canRemember?'选过一次之后会记住这个文件夹，以后打开页面只要点一下“重新连接”并允许读取；每次打开标的都直接读文件夹里最新的数据。':'这个浏览器每次打开页面都需要重新选一次（Chrome 或 Edge 可以记住文件夹）。')+'打开过的标的会缓存在这个浏览器里。</p>'+
