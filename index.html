@@ -52,7 +52,9 @@ button{cursor:pointer}
 .stage{position:relative;flex:1;min-height:300px}
 .chartWrap{position:absolute;inset:0}
 #chart{position:absolute;inset:0}
-#ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+/* the chart library puts z-index on its own canvases; give it its own stacking context so the drawing layer sits on top */
+#chart{z-index:0}
+#ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:1}
 #ov .catch{fill:transparent;pointer-events:none}
 #ov.drawing .catch,#ov.busy .catch{pointer-events:all;touch-action:none;cursor:crosshair}
 #ov .hit{fill:none;stroke:transparent;stroke-width:18;pointer-events:stroke;touch-action:none;cursor:move}
