@@ -152,6 +152,7 @@ code{font:12px ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 
   <div id="sheetBody"></div>
 </div></div>
 <input type="file" id="dirIn" webkitdirectory directory multiple hidden>
+<div id="reconBar" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;background:var(--panel,#1b1f27);color:inherit;border:1px solid var(--line,#333);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:13px"><span>上次的数据文件夹：<b id="reconName"></b></span><button class="btn primary" id="reconGo">一键重新连接</button><button class="btn" id="reconX" aria-label="关闭">×</button></div>
 <input type="file" id="drIn" accept=".json,application/json,text/plain" hidden>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -539,7 +540,7 @@ async function loadRaw(s){const r={'1d':[],'1h':[],'15m':[]};
   if(!r['1d'].length){const old=(await store.get('px-'+keyOf(s)).catch(()=>null))||(await local.get('px-'+keyOf(s)).catch(()=>null));
     const b=unpackBars(old);if(b.length){r['1d']=b;await savePx(s,'1d',b)}}
   const ent=folder.map.get(s);
-  if(ent)for(const iv of Object.keys(ent)){try{const g=parseTable(await ent[iv].text());const one=[...g.values()].find(x=>x.iv===iv)||[...g.values()][0];
+  if(ent)for(const iv of Object.keys(ent)){try{const fh=ent[iv];const g=parseTable(await (fh.getFile?await fh.getFile():fh).text());const one=[...g.values()].find(x=>x.iv===iv)||[...g.values()][0];
       if(one&&one.bars.length){r[iv]=mergeBars(r[iv],iv==='1d'&&one.iv!=='1d'?[]:one.bars);await savePx(s,iv,r[iv])}}catch(e){toast(s+' '+iv+' 文件读取失败：'+errMsg(e))}}
   return r}
 function noteInfo(s){meta.info=meta.info||{};const i={};for(const iv of ['1d','1h','15m'])if(raw[iv].length)i[iv]={n:raw[iv].length,to:raw[iv][raw[iv].length-1].ut};meta.info[s]=i}
@@ -569,6 +570,31 @@ $('#dirIn').addEventListener('change',async e=>{const files=[...e.target.files];
   if(sheetKind==='data')dataSheet();else if(sheetKind==='symbols')symbolsSheet();
   if(sym&&map.has(sym))openSymbol(sym);else if(!sym)symbolsSheet()});
 
+/* ---------- remembered data folder (Chrome/Edge: File System Access API) ---------- */
+const canRemember=!!window.showDirectoryPicker;let savedDir=null;
+function dirDb(){return new Promise((res,rej)=>{const r=indexedDB.open('kt-dir',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function saveDirHandle(h){try{const db=await dirDb();await new Promise((res,rej)=>{const t=db.transaction('h','readwrite');t.objectStore('h').put(h,'kt_data');t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+async function loadDirHandle(){try{const db=await dirDb();return await new Promise((res,rej)=>{const r=db.transaction('h').objectStore('h').get('kt_data');r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}catch(e){return null}}
+async function connectHandle(h){toast('正在读取 '+h.name+' 的标的清单…');const map=new Map();let names=new Map();
+  for(const iv of ['1d','1h','15m']){let d;try{d=await h.getDirectoryHandle(iv)}catch(_){continue}
+    for await(const [name,e] of d.entries()){if(e.kind!=='file'||!/\.csv$/i.test(name))continue;const s=name.replace(/\.csv$/i,'').toUpperCase();if(!map.has(s))map.set(s,{});map.get(s)[iv]=e}}
+  try{const f=await (await h.getFileHandle('symbols.csv')).getFile();const lines=(await f.text()).split(/\r?\n/);const hd=splitRow(lines[0],',').map(x=>x.toLowerCase());const is=hd.indexOf('symbol'),inm=hd.indexOf('name'),ic=hd.indexOf('class');
+    for(const l of lines.slice(1)){if(!l.trim())continue;const r=splitRow(l,',');const s=(r[is]||'').toUpperCase();if(s)names.set(s,{n:r[inm]||'',c:r[ic]||''})}}catch(_){}
+  if(!map.size){toast('这个文件夹里没找到 1d / 1h / 15m 子文件夹的数据');return false}
+  folder={map,names,count:map.size,root:h.name,live:true};savedDir=null;
+  toast('已连接 '+h.name+'：'+map.size.toLocaleString()+' 个标的（每次打开都读最新文件）');
+  if(sheetKind==='data')dataSheet();else if(sheetKind==='symbols')symbolsSheet();
+  if(sym&&map.has(sym))openSymbol(sym);else if(!sym)symbolsSheet();return true}
+async function pickFolder(){if(!canRemember){$('#dirIn').click();return}
+  let h;try{h=await window.showDirectoryPicker({id:'kt_data',mode:'read'})}catch(e){if(e&&e.name==='AbortError')return;$('#dirIn').click();return}
+  await saveDirHandle(h);await connectHandle(h)}
+async function reconnectFolder(){const h=savedDir||await loadDirHandle();if(!h){pickFolder();return}
+  try{if((await h.requestPermission({mode:'read'}))==='granted'){await connectHandle(h);return}}catch(_){}
+  toast('没有得到读取权限，请重新选择 kt_data 文件夹');pickFolder()}
+async function restoreFolder(){if(!canRemember)return;const h=await loadDirHandle();if(!h)return;
+  try{if((await h.queryPermission({mode:'read'}))==='granted'){await connectHandle(h);return}}catch(_){return}
+  savedDir=h;$('#reconBar').hidden=false;$('#reconName').textContent=h.name}
+
 /* ---------- sheets ---------- */
 let sheetKind='';
 function openSheet(title,html,kind){$('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;sheetKind=kind;$('#sheet').hidden=false}
@@ -591,8 +617,8 @@ function searchRes(q){q=q.trim().toUpperCase();const el=$('#qRes');if(!el)return
     return '<li><button class="main" data-add="'+esc(s)+'"><b>'+esc(s)+(v&&v.n?' · '+esc(v.n):'')+'</b><small>'+esc((v&&v.c?v.c+' · ':'')+ivs)+'</small></button></li>'}).join(''):'<li><span class="note">'+(folder.count?'没有找到':'先在“数据”里连接数据文件夹')+'</span></li>'}
 function dataSheet(){
   openSheet('数据',
-  '<h3>1. 连接数据文件夹（电脑）</h3><p>选择 Colab 下载到 Google Drive 的 <code>kt_data</code> 文件夹。电脑装了 Google Drive 客户端，它就在“我的云端硬盘”里；没装的话，可以先把这个文件夹下载到电脑。每次打开页面需要重新连接一次，打开过的标的会缓存在这个浏览器里。</p>'+
-  '<div class="row"><button class="btn primary" id="pickDir">选择 kt_data 文件夹</button><span class="badge">'+(folder.count?'已连接 '+esc(folder.root)+'：'+folder.count.toLocaleString()+' 个标的':'未连接')+'</span></div>'+
+  '<h3>1. 连接数据文件夹（电脑）</h3><p>选择 Colab 下载到 Google Drive 的 <code>kt_data</code> 文件夹。电脑装了 Google Drive 客户端，它就在“我的云端硬盘”里；没装的话，可以先把这个文件夹下载到电脑。'+(canRemember?'选过一次之后会记住这个文件夹，以后打开页面只要点一下“重新连接”并允许读取；每次打开标的都直接读文件夹里最新的数据。':'这个浏览器每次打开页面都需要重新选一次（Chrome 或 Edge 可以记住文件夹）。')+'打开过的标的会缓存在这个浏览器里。</p>'+
+  '<div class="row"><button class="btn primary" id="pickDir">选择 kt_data 文件夹</button>'+(savedDir?'<button class="btn" id="reDir">重新连接上次的 '+esc(savedDir.name)+'</button>':'')+'<span class="badge">'+(folder.count?'已连接 '+esc(folder.root)+'：'+folder.count.toLocaleString()+' 个标的':'未连接')+'</span></div>'+
   '<h3>2. 上传 CSV（手机或电脑）</h3><p>可以一次选多个文件：Drive 里 <code>kt_data/15m/NVDA.csv</code> 这类单个标的文件、自选打包的 <code>kt_pack.csv</code>，或者其他网站导出的 CSV。时间周期会自动识别，新数据会合并到已有数据里。</p>'+
   '<div class="field"><label for="impFile">选择文件</label><input id="impFile" type="file" multiple accept=".csv,.txt,text/csv,text/plain"></div>'+
   '<div class="field"><label for="impText">或者粘贴表格内容</label><textarea id="impText" placeholder="Time,Open,High,Low,Close,Volume&#10;2026-11-27T14:30:00Z,180.1,181.2,179.9,180.8,1200000"></textarea></div>'+
@@ -651,7 +677,8 @@ $('#sheetBody').addEventListener('click',async e=>{const t=e.target.closest('but
   else if(t.dataset.del){const s=t.dataset.del;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='确认移除';return}
     meta.symbols=meta.symbols.filter(x=>x!==s);if(meta.last===s)meta.last=meta.symbols[0]||null;await saveMeta();
     if(sym===s){if(meta.last)openSymbol(meta.last);else showNone()}symbolsSheet()}
-  else if(t.id==='pickDir')$('#dirIn').click();
+  else if(t.id==='pickDir')pickFolder();
+  else if(t.id==='reDir')reconnectFolder();
   else if(t.id==='impGo')doImport();
   else if(t.dataset.st)switchStorage(t.dataset.st);
   else if(t.dataset.sel){closeSheet();select(t.dataset.sel)}
@@ -696,7 +723,8 @@ async function init(){applyTheme();requestAnimationFrame(loopSafe);
   meta=Object.assign({symbols:[],last:null,info:{}},m||{});setSync(store.mode);
   const s=meta.last&&meta.symbols.includes(meta.last)?meta.last:meta.symbols[0];
   if(s)await openSymbol(s);else showNone()}
-if(LC)init();
+if(LC)init().then(restoreFolder);
+$('#reconGo').onclick=()=>{$('#reconBar').hidden=true;reconnectFolder()};$('#reconX').onclick=()=>{$('#reconBar').hidden=true};
 }
 </script>
 </body>
